@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JC.STUDIO | Reservá tu turno</title>
+<style>
+:root{--cream:#f4efe6;--paper:#fffdf8;--ink:#171717;--gold:#b08a4a;--muted:#776f64;--closed:#c9bda9;--holiday:#f2d9d4}
+*{box-sizing:border-box}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:Arial,Helvetica,sans-serif}
+header{padding:30px 18px 22px;text-align:center;background:var(--ink);color:var(--cream)}
+.logo{font-size:35px;letter-spacing:5px;font-weight:700}
+.sub{color:#d2b987;letter-spacing:3px;font-size:11px;margin-top:8px}
+main{max-width:760px;margin:24px auto;padding:0 15px 35px}
+.panel{background:var(--paper);border:1px solid #e4dccf;border-radius:16px;padding:22px;margin-bottom:16px;box-shadow:0 5px 20px #00000008}
+h2{font-size:17px;letter-spacing:1px;margin:0 0 16px;text-transform:uppercase}
+label{display:block;font-size:13px;color:var(--muted);margin:12px 0 6px}
+input,select{width:100%;padding:13px;border:1px solid #d9d0c2;border-radius:9px;background:#fff;font-size:15px;color:var(--ink)}
+.services{display:grid;gap:9px}
+.service{display:flex;justify-content:space-between;align-items:center;padding:13px;border:1px solid #e4dccf;border-radius:10px;background:#fff;font-size:14px}
+.price{font-weight:700;color:#8a682f;white-space:nowrap;margin-left:12px}
+.calendar-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.calendar-head button{border:0;background:#eee7dc;padding:8px 12px;border-radius:8px;font-size:18px}
+.month{font-weight:700}
+.week,.days{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.week div{text-align:center;color:var(--muted);font-size:11px;padding:7px 0}
+.day{border:0;border-radius:8px;min-height:40px;background:#f3eee5;color:#222;font-size:13px}
+.day:disabled{cursor:not-allowed;color:#655e55;opacity:1}
+.day.past{background:#ded8ce!important;color:#8b847a!important;text-decoration:line-through}
+.day.closed{background:var(--closed)}
+.day.holiday{background:var(--holiday)}
+.day.selected{background:#171717;color:#e3c58c;outline:2px solid var(--gold)}
+.legend{display:flex;flex-wrap:wrap;gap:12px;margin-top:12px;font-size:11px;color:var(--muted)}
+.legend span{display:flex;align-items:center;gap:5px}
+.swatch{width:12px;height:12px;border-radius:3px;display:inline-block}
+.slots{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.slot{padding:11px 5px;border:1px solid #d9d0c2;border-radius:8px;background:#fff}
+.slot.selected{background:#171717;color:#e3c58c;border-color:var(--gold)}
+.slot.reserved,.slot:disabled{background:#ded8ce;color:#8b847a;text-decoration:line-through;border-color:#c9bda9;cursor:not-allowed}
+.note{font-size:12px;color:var(--muted);line-height:1.5}
+.pay{display:flex;gap:10px;flex-wrap:wrap}
+.pay span{background:#f1eadf;border-radius:20px;padding:9px 13px;font-size:13px}
+.submit{width:100%;padding:15px;border:0;border-radius:10px;background:#171717;color:#f4efe6;font-weight:700;letter-spacing:1px;font-size:14px;margin-top:18px;cursor:pointer}
+.submit:disabled{opacity:.6;cursor:wait}
+.gold{color:#b08a4a}
+#result{display:none}
+.wa{display:block;text-align:center;padding:14px;border-radius:10px;background:#1d7545;color:white;text-decoration:none;font-weight:bold;margin-top:12px}
+.star{border:0;background:none;font-size:32px;color:#c9bda9;padding:0;cursor:pointer}
+@media(max-width:430px){.panel{padding:17px}.slots{grid-template-columns:repeat(2,1fr)}.day{min-height:36px}}
+</style>
+</head>
+<body>
+<header><div class="logo">JC.STUDIO</div><div class="sub">BARBERÍA · TURNOS</div></header>
+<main>
+<section class="panel">
+<h2>Lista de precios</h2>
+<div class="services">
+<div class="service"><span>Corte</span><span class="price">$6.000</span></div>
+<div class="service"><span>Corte + barba</span><span class="price">$7.000</span></div>
+<div class="service"><span>Arreglo de barba</span><span class="price">$3.000</span></div>
+<div class="service"><span>Corte + cejas</span><span class="price">$6.500</span></div>
+</div>
+<label style="margin-top:17px">Medios de pago</label>
+<div class="pay"><span>💵 Efectivo</span><span>📲 Transferencia</span></div>
+</section>
+
+<section class="panel">
+<h2>Reservá tu turno</h2>
+<form id="booking">
+<label for="first">Nombre</label><input id="first" name="first" autocomplete="given-name" minlength="2" required>
+<label for="last">Apellido</label><input id="last" name="last" autocomplete="family-name" minlength="2" required>
+<label for="phone">Tu teléfono</label><input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" minlength="8" required>
+<label for="service">Servicio</label>
+<select id="service" name="service" required>
+<option value="">Elegí un servicio</option>
+<option value="Corte">Corte — $6.000</option>
+<option value="Corte + barba">Corte + barba — $7.000</option>
+<option value="Arreglo de barba">Arreglo de barba — $3.000</option>
+<option value="Corte + cejas">Corte + cejas — $6.500</option>
+</select>
+
+<label>Elegí un día</label>
+<div class="calendar-head">
+<button type="button" id="prev" aria-label="Mes anterior">‹</button>
+<div class="month" id="month"></div>
+<button type="button" id="next" aria-label="Mes siguiente">›</button>
+</div>
+<div class="week"><div>DOM</div><div>LUN</div><div>MAR</div><div>MIÉ</div><div>JUE</div><div>VIE</div><div>SÁB</div></div>
+<div class="days" id="days"></div>
+<div class="legend">
+<span><i class="swatch" style="background:#f3eee5"></i>Disponible</span>
+<span><i class="swatch" style="background:#c9bda9"></i>Lunes y domingo</span>
+<span><i class="swatch" style="background:#f2d9d4"></i>Feriado</span>
+<span><i class="swatch" style="background:#171717"></i>Seleccionado</span>
+</div>
+<label style="margin-top:18px">Elegí un horario</label>
+<p class="note">Los horarios tachados ya están reservados y no se pueden elegir.</p>
+<div class="slots" id="slots"><p class="note">Primero seleccioná un día disponible.</p></div>
+<p class="note">Martes a viernes: 9:00 a 17:40. Sábados: 9:00 a 11:40. Turnos cada 40 minutos.</p>
+<button class="submit" id="submitBooking" type="submit">SOLICITAR TURNO</button>
+</form>
+</section>
+
+<section class="panel" id="result">
+<h2>Solicitud preparada</h2>
+<p id="summary" class="note"></p>
+<p class="note">Tu turno queda pendiente hasta que Julián confirme la disponibilidad.</p>
+<a id="whatsapp" class="wa" target="_blank" rel="noopener">Enviar solicitud por WhatsApp</a>
+</section>
+
+<section class="panel" id="feedback">
+<h2>Tu opinión nos ayuda</h2>
+<p class="note">¿Cómo fue tu experiencia usando la página? Elegí de 1 a 5 estrellas.</p>
+<div id="stars" role="group" aria-label="Calificá tu experiencia" style="display:flex;gap:8px;margin:14px 0">
+<button type="button" class="star" data-value="1" aria-label="1 estrella">★</button>
+<button type="button" class="star" data-value="2" aria-label="2 estrellas">★</button>
+<button type="button" class="star" data-value="3" aria-label="3 estrellas">★</button>
+<button type="button" class="star" data-value="4" aria-label="4 estrellas">★</button>
+<button type="button" class="star" data-value="5" aria-label="5 estrellas">★</button>
+</div>
+<p id="ratingText" class="note">Todavía no seleccionaste una puntuación.</p>
+<label for="feedbackNote">¿Querés dejar alguna sugerencia? (Opcional)</label>
+<textarea id="feedbackNote" rows="3" placeholder="Contame qué te gustó o qué podría mejorar..." style="width:100%;padding:13px;border:1px solid #d9d0c2;border-radius:9px;background:#fff;font:15px Arial;resize:vertical"></textarea>
+<button type="button" class="submit" id="sendFeedback">ENVIAR OPINIÓN</button>
+<p class="note" id="feedbackThanks" style="display:none;margin-top:14px">¡Muchas gracias por elegir JC.STUDIO! Tu opinión nos ayuda a seguir mejorando. <span class="gold">✦</span></p>
+</section>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+'use strict';
+
+const SUPABASE_URL = 'https://hglefzrfeafrtuogjzec.supabase.co';
+const SUPABASE_KEY = 'sb_publishable_21s2_PNqYtMBcFRTQeGIbg_n2k6jv_6';
+const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+const $ = id => document.getElementById(id);
+const months = ['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+const now = new Date();
+let shown = new Date(now.getFullYear(), now.getMonth(), 1);
+let selectedDate = null;
+let selectedTime = null;
+let reservedSlots = [];
+
+function key(d){
+  return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+}
+function easter(y){
+  const a=y%19,b=Math.floor(y/100),c=y%100,d=Math.floor(b/4),e=b%4,f=Math.floor((b+8)/25),g=Math.floor((b-f+1)/3),h=(19*a+b-d-g+15)%30,i=Math.floor(c/4),k=c%4,l=(32+2*e+2*i-h-k)%7,m=Math.floor((a+11*h+22*l)/451),mo=Math.floor((h+l-7*m+114)/31),day=((h+l-7*m+114)%31)+1;
+  return new Date(y,mo-1,day);
+}
+function holidays(y){
+  const fixed=[`${y}-01-01`,`${y}-03-24`,`${y}-04-02`,`${y}-05-01`,`${y}-05-25`,`${y}-06-17`,`${y}-06-20`,`${y}-07-09`,`${y}-08-17`,`${y}-10-12`,`${y}-11-20`,`${y}-12-08`,`${y}-12-25`];
+  const e=easter(y),fri=new Date(e),mon=new Date(e),tue=new Date(e);
+  fri.setDate(e.getDate()-2);mon.setDate(e.getDate()-48);tue.setDate(e.getDate()-47);
+  return new Set([...fixed,key(fri),key(mon),key(tue)]);
+}
+function isPastDay(d){
+  const today = new Date();
+  today.setHours(0,0,0,0);
+  const check = new Date(d.getFullYear(),d.getMonth(),d.getDate());
+  return check < today;
+}
+function isPastTime(date,time){
+  const [y,m,d] = date.split('-').map(Number);
+  const [hh,mm] = time.split(':').map(Number);
+  const slot = new Date(y,m-1,d,hh,mm);
+  return slot <= new Date();
+}
+function render(){
+  $('month').textContent = months[shown.getMonth()]+' '+shown.getFullYear();
+  $('days').innerHTML = '';
+  const firstDay = new Date(shown.getFullYear(),shown.getMonth(),1).getDay();
+  const count = new Date(shown.getFullYear(),shown.getMonth()+1,0).getDate();
+  const hs = holidays(shown.getFullYear());
+
+  for(let i=0;i<firstDay;i++) $('days').append(document.createElement('span'));
+
+  for(let n=1;n<=count;n++){
+    const d = new Date(shown.getFullYear(),shown.getMonth(),n);
+    const b = document.createElement('button');
+    const k = key(d);
+    const closed = d.getDay()===0 || d.getDay()===1;
+    const holiday = hs.has(k);
+    const past = isPastDay(d);
+    b.type='button';
+    b.textContent=n;
+    b.className='day'+(closed?' closed':'')+(holiday?' holiday':'')+(past?' past':'')+(selectedDate===k?' selected':'');
+    b.disabled=closed||holiday||past;
+    b.onclick=()=>{
+      selectedDate=k;
+      selectedTime=null;
+      render();
+      renderSlots();
+    };
+    $('days').append(b);
+  }
+}
+function renderSlots(){
+  const d = selectedDate ? new Date(selectedDate+'T12:00:00') : null;
+  const day = d?.getDay();
+  let times=[];
+  if(day>=2 && day<=5) times=['09:00','09:40','10:20','11:00','11:40','12:20','13:00','13:40','14:20','15:00','15:40','16:20','17:00','17:40'];
+  if(day===6) times=['09:00','09:40','10:20','11:00','11:40'];
+
+  $('slots').innerHTML='';
+  if(!times.length){
+    $('slots').innerHTML='<p class="note">Primero seleccioná un día disponible.</p>';
+    return;
+  }
+
+  times.forEach(t=>{
+    const b=document.createElement('button');
+    const isReserved=reservedSlots.includes(`${selectedDate}|${t}`);
+    const isPast=isPastTime(selectedDate,t);
+    b.type='button';
+    b.className='slot'+(isReserved?' reserved':'')+(selectedTime===t?' selected':'');
+    b.textContent=isReserved ? `${t} · Reservado` : (isPast ? `${t} · Pasado` : t);
+    b.disabled=isReserved||isPast;
+    b.onclick=()=>{selectedTime=t;renderSlots();};
+    $('slots').append(b);
+  });
+}
+function formatDateForDatabase(d){
+  return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+}
+async function loadReservedSlots(){
+  const from=new Date(shown.getFullYear(),shown.getMonth(),1);
+  const to=new Date(shown.getFullYear(),shown.getMonth()+1,0);
+  const {data,error}=await supabaseClient.rpc('get_reserved_slots',{
+    p_from:formatDateForDatabase(from),
+    p_to:formatDateForDatabase(to)
+  });
+  if(error){
+    console.error('Error al cargar turnos:',error);
+    $('slots').innerHTML='<p class="note">No se pudieron cargar los horarios. Actualizá la página e intentá de nuevo.</p>';
+    return;
+  }
+  reservedSlots=(data||[]).map(r=>{
+    const date=String(r.booking_date).slice(0,10);
+    const time=String(r.booking_time).slice(0,5);
+    return `${date}|${time}`;
+  });
+  renderSlots();
+}
+
+$('prev').onclick=()=>{
+  shown.setMonth(shown.getMonth()-1);
+  render();
+  loadReservedSlots();
+};
+$('next').onclick=()=>{
+  shown.setMonth(shown.getMonth()+1);
+  render();
+  loadReservedSlots();
+};
+
+$('booking').addEventListener('submit',async e=>{
+  e.preventDefault();
+
+  if(!selectedDate || !selectedTime){
+    alert('Elegí un día y un horario.');
+    return;
+  }
+
+  const first=$('first').value.trim();
+  const last=$('last').value.trim();
+  const phone=$('phone').value.trim();
+  const service=$('service').value;
+
+  if(first.length<2 || last.length<2 || phone.replace(/\D/g,'').length<8 || !service){
+    alert('Revisá nombre, apellido, teléfono y servicio.');
+    return;
+  }
+
+  const submit=$('submitBooking');
+  submit.disabled=true;
+  submit.textContent='ENVIANDO...';
+
+  try{
+    const {data,error}=await supabaseClient.rpc('create_booking',{
+      p_first_name:first,
+      p_last_name:last,
+      p_phone:phone,
+      p_service:service,
+      p_booking_date:selectedDate,
+      p_booking_time:selectedTime
+    });
+
+    if(error){
+      console.error('Error de Supabase al reservar:',error);
+      alert('No se pudo reservar: '+error.message);
+      await loadReservedSlots();
+      return;
+    }
+
+    const name=first+' '+last;
+    const [yy,mm,dd]=selectedDate.split('-');
+    const date=`${dd}/${mm}/${yy}`;
+    const message=[
+      'Hola Julián, ya solicité mi turno en JC.STUDIO.',
+      '',
+      `Nombre: ${name}`,
+      `Teléfono: ${phone}`,
+      `Servicio: ${service}`,
+      `Día: ${date}`,
+      `Horario: ${selectedTime}`
+    ].join('\n');
+
+    $('summary').textContent=`${name} · ${service} · ${date} a las ${selectedTime}`;
+    $('whatsapp').href='https://wa.me/5493417478576?text='+encodeURIComponent(message);
+    $('result').style.display='block';
+    await loadReservedSlots();
+    $('result').scrollIntoView({behavior:'smooth'});
+  }catch(err){
+    console.error('Error inesperado:',err);
+    alert('Ocurrió un error inesperado: '+(err.message||err));
+  }finally{
+    submit.disabled=false;
+    submit.textContent='SOLICITAR TURNO';
+  }
+});
+
+let chosenRating=0;
+document.querySelectorAll('.star').forEach(star=>{
+  star.addEventListener('click',()=>{
+    chosenRating=Number(star.dataset.value);
+    document.querySelectorAll('.star').forEach(s=>{
+      s.style.color=Number(s.dataset.value)<=chosenRating?'#b08a4a':'#c9bda9';
+    });
+    $('ratingText').textContent=`Seleccionaste ${chosenRating} de 5 estrellas.`;
+  });
+});
+$('sendFeedback').addEventListener('click',()=>{
+  if(!chosenRating){
+    alert('Elegí una puntuación de 1 a 5 estrellas.');
+    return;
+  }
+  const note=$('feedbackNote').value.trim();
+  const message=[
+    'Hola Julián, te dejo mi opinión sobre la página de JC.STUDIO.',
+    `Calificación: ${chosenRating}/5 estrellas.`,
+    `Sugerencia: ${note||'No dejé sugerencias.'}`
+  ].join('\n');
+  $('feedbackThanks').style.display='block';
+  $('sendFeedback').textContent='OPINIÓN PREPARADA EN WHATSAPP';
+  window.open('https://wa.me/5493417478576?text='+encodeURIComponent(message),'_blank');
+});
+
+render();
+loadReservedSlots();
+console.log('JC.STUDIO conectado con Supabase');
+</script>
+</body>
+</html>
