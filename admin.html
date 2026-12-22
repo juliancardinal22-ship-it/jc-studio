@@ -7,6 +7,16 @@
 :root{--cream:#f4efe6;--paper:#fffdf8;--ink:#171717;--gold:#b08a4a;--muted:#776f64;--green:#e5eadf;--red:#f2d9d4}
 *{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font-family:Arial,sans-serif}header{background:var(--ink);color:var(--cream);padding:25px 15px;text-align:center}.logo{font-size:27px;letter-spacing:4px;font-weight:bold}.sub{color:#d2b987;font-size:11px;letter-spacing:3px;margin-top:7px}main{max-width:900px;margin:25px auto;padding:0 14px}.panel{background:var(--paper);border:1px solid #e4dccf;border-radius:14px;padding:20px;margin-bottom:16px}h2{font-size:21px;margin:0 0 15px}label{display:block;font-size:14px;margin:12px 0 6px;color:var(--muted)}input,select{width:100%;padding:13px;border:1px solid #d9d0c2;border-radius:8px;font-size:16px;background:white}button,.wa{border:0;border-radius:8px;padding:13px 16px;cursor:pointer;font-weight:bold;font-size:15px}.primary{background:var(--ink);color:white}.secondary{background:#eee7dc;color:var(--ink)}.danger{background:var(--red);color:#8c2929}.undo{background:var(--green);color:#34532e}button:disabled{opacity:.5;cursor:not-allowed}.hidden{display:none!important}.row{display:flex;gap:9px;flex-wrap:wrap;align-items:center}.month{font-weight:bold;text-align:center;flex:1;font-size:17px}.week,.days{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}.week div{text-align:center;font-size:12px;color:var(--muted);padding:8px 0}.day{background:#f3eee5;min-height:45px;font-size:15px;padding:5px}.day.selected{background:var(--ink);color:white}.day.has{outline:2px solid var(--gold)}.day:disabled{opacity:.35;cursor:not-allowed}.booking,.history-item{border:1px solid #e4dccf;border-radius:10px;padding:15px;margin:10px 0}.history-item.undone{opacity:.7;background:#f5f2eb}.booking strong,.history-item strong{display:block;margin-bottom:7px}.meta{font-size:14px;color:var(--muted);line-height:1.7;white-space:pre-line}.status{font-size:13px;font-weight:bold;margin:8px 0}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.wa{display:inline-block;background:#1d7545;color:white;text-decoration:none;margin-top:10px}#message,#historyMessage,#loginMessage{font-size:14px;color:var(--muted);margin-top:12px;line-height:1.5}#messageText{white-space:pre-wrap;background:#f3eee5;padding:14px;border-radius:8px;font-size:15px;line-height:1.6;margin-top:12px}.section-note{color:var(--muted);font-size:13px;line-height:1.5;margin-top:-7px}.modal-backdrop{position:fixed;inset:0;background:#0009;z-index:10;display:flex;align-items:center;justify-content:center;padding:14px}.modal{background:var(--paper);border-radius:15px;padding:20px;width:min(620px,100%);max-height:92vh;overflow:auto}.slot-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}.slot{background:#eee7dc;color:var(--ink)}.slot.chosen{background:var(--ink);color:white}.slot:disabled{opacity:.35}.hint{font-size:13px;color:var(--muted);line-height:1.5}.modal-actions{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;margin-top:18px}
 @media(max-width:480px){.panel{padding:15px}.day{min-height:39px;padding:3px}.slot-grid{grid-template-columns:repeat(2,1fr)}h2{font-size:19px}}
+.move-legend{display:flex;flex-wrap:wrap;gap:12px;margin:12px 0;font-size:12px;color:var(--muted)}
+.move-legend span{display:flex;align-items:center;gap:6px}
+.move-swatch{width:12px;height:12px;border-radius:3px;display:inline-block}
+.move-swatch.available{background:#f3eee5;border:1px solid #d9d0c2}
+.move-swatch.closed{background:#c9bda9}
+.move-swatch.selected{background:#171717}
+.move-swatch.busy{background:#ded8ce}
+.day.past{background:#ded8ce;color:#8b847a;text-decoration:line-through}
+.slot.busy{background:#ded8ce;color:#8b847a;text-decoration:line-through;border:1px solid #c9bda9;opacity:1}
+.slot.chosen{background:#171717;color:#e3c58c;border-color:var(--gold)}
 </style></head>
 <body><header><div class="logo">JC.STUDIO</div><div class="sub">PANEL DE ADMINISTRACIÓN</div></header>
 <main>
@@ -18,6 +28,12 @@
 <section class="panel"><h2>Mensaje de WhatsApp</h2><p class="meta">Revisá el mensaje y tocá el botón para abrir WhatsApp.</p><div id="message">Todavía no hay mensajes preparados.</div><div id="messageText" class="hidden"></div><a id="whatsappLink" class="wa hidden" target="_blank" rel="noopener">ABRIR WHATSAPP</a></section>
 </section></main>
 <div id="rescheduleModal" class="modal-backdrop hidden"><div class="modal"><div class="row" style="justify-content:space-between"><h2>Cambiar turno</h2><button class="secondary" id="closeModal">Cerrar</button></div><p id="moveCustomer" class="meta"></p><div class="row" style="margin:14px 0"><button class="secondary" id="movePrev">‹</button><div class="month" id="moveMonth"></div><button class="secondary" id="moveNext">›</button></div><div class="week"><div>DOM</div><div>LUN</div><div>MAR</div><div>MIÉ</div><div>JUE</div><div>VIE</div><div>SÁB</div></div><div class="days" id="moveCalendar"></div><p id="moveDateLabel" class="meta"></p><p class="hint" id="moveHint">Elegí una fecha para ver los horarios disponibles.</p><div id="moveSlots" class="slot-grid"></div><div class="modal-actions"><button class="secondary" id="cancelMove">Cancelar</button><button class="primary" id="saveMove" disabled>Guardar nuevo horario</button></div></div></div>
+  <div class="move-legend">
+  <span><i class="move-swatch available"></i> Disponible</span>
+  <span><i class="move-swatch busy"></i> Ocupado</span>
+  <span><i class="move-swatch closed"></i> Cerrado o pasado</span>
+  <span><i class="move-swatch selected"></i> Seleccionado</span>
+</div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script>
 'use strict';
 const SUPABASE_URL='https://hglefzrfeafrtuogjzec.supabase.co';
@@ -48,11 +64,173 @@ function mins(t){let [h,m]=String(t).slice(0,5).split(':').map(Number);return h*
 function overlaps(a,b,c,d){return a<d&&c<b}
 function isSlotFree(k,time,duration){let start=mins(time),end=start+duration,sch=scheduleFor(k);if(!sch.open||!sch.start||!sch.end||start<mins(sch.start)||end>mins(sch.end))return false;let dt=new Date(k+'T12:00:00');if(dt<localToday())return false;if(k===dateKey(new Date())&&start<=new Date().getHours()*60+new Date().getMinutes())return false;if(timeBlocks.some(x=>x.block_date===k&&overlaps(start,end,mins(x.start_time),mins(x.end_time))))return false;return !moveReservations.some(x=>x.reservation_id!==movingReservation?.reservation_id&&ACTIVE.includes(x.reservation_status)&&x.booking_date===k&&overlaps(start,end,mins(x.booking_time),mins(x.booking_time)+Number(x.duration_minutes||40)))}
 async function loadMoveReservations(){let from=dateKey(moveMonth),to=dateKey(new Date(moveMonth.getFullYear(),moveMonth.getMonth()+1,0));let {data,error}=await db.rpc('get_admin_reservations',{p_from:from,p_to:to});if(error)throw new Error('No se pudieron consultar los turnos ocupados: '+error.message);moveReservations=data||[]}
-function renderMoveCalendar(){let y=moveMonth.getFullYear(),m=moveMonth.getMonth();$('moveMonth').textContent=months[m]+' '+y;$('moveCalendar').innerHTML='';let first=new Date(y,m,1).getDay(),total=new Date(y,m+1,0).getDate();for(let i=0;i<first;i++)$('moveCalendar').append(document.createElement('span'));for(let n=1;n<=total;n++){let d=new Date(y,m,n),k=dateKey(d),b=document.createElement('button');b.className='day';b.textContent=n;b.disabled=d<localToday()||!scheduleFor(k).open;if(moveDate===k)b.classList.add('selected');b.onclick=()=>{moveDate=k;moveTime=null;renderMoveCalendar();renderMoveSlots()};$('moveCalendar').append(b)}}
-function renderMoveSlots(){let box=$('moveSlots');box.innerHTML='';$('saveMove').disabled=true;if(!moveDate){$('moveHint').textContent='Elegí una fecha para ver los horarios disponibles.';return}$('moveDateLabel').textContent='Fecha elegida: '+displayDate(moveDate);let sch=scheduleFor(moveDate);if(!sch.open){$('moveHint').textContent='Ese día está cerrado.';return}let duration=Number(movingReservation.duration_minutes||40),start=mins(sch.start),end=mins(sch.end),slots=[];for(let t=start;t+duration<=end;t+=40){let hh=String(Math.floor(t/60)).padStart(2,'0'),mm=String(t%60).padStart(2,'0'),v=hh+':'+mm,free=isSlotFree(moveDate,v,duration);if(free|| (moveDate===movingReservation.booking_date&&v===displayTime(movingReservation.booking_time)))slots.push({v,free})}if(!slots.length){$('moveHint').textContent='No hay horarios disponibles para esta fecha.';return}$('moveHint').textContent='Elegí uno de los horarios habilitados.';slots.forEach(s=>{let b=document.createElement('button');b.className='slot'+(moveTime===s.v?' chosen':'');b.textContent=s.v;b.disabled=!s.free;if(!s.free)b.title='Horario no disponible';b.onclick=()=>{moveTime=s.v;renderMoveSlots()};box.append(b)});$('saveMove').disabled=!moveTime}
+function renderMoveCalendar(){
+  let y=moveMonth.getFullYear(),m=moveMonth.getMonth();
+
+  $('moveMonth').textContent=months[m]+' '+y;
+  $('moveCalendar').innerHTML='';
+
+  let first=new Date(y,m,1).getDay();
+  let total=new Date(y,m+1,0).getDate();
+
+  for(let i=0;i<first;i++){
+    $('moveCalendar').append(document.createElement('span'));
+  }
+
+  for(let n=1;n<=total;n++){
+    let d=new Date(y,m,n);
+    let k=dateKey(d);
+    let b=document.createElement('button');
+    let past=d<localToday();
+    let closed=!scheduleFor(k).open;
+
+    b.className='day';
+    b.textContent=n;
+
+    if(past){
+      b.classList.add('past');
+      b.disabled=true;
+    }else if(closed){
+      b.classList.add('closed');
+      b.disabled=true;
+    }
+
+    if(moveDate===k)b.classList.add('selected');
+
+    b.onclick=()=>{
+      if(b.disabled)return;
+      moveDate=k;
+      moveTime=null;
+      renderMoveCalendar();
+      renderMoveSlots();
+    };
+
+    $('moveCalendar').append(b);
+  }
+}
+  let box=$('moveSlots');
+  box.innerHTML='';
+  $('saveMove').disabled=true;
+
+  if(!moveDate){
+    $('moveHint').textContent='Elegí una fecha para ver los horarios disponibles.';
+    $('moveDateLabel').textContent='';
+    return;
+  }
+
+  $('moveDateLabel').textContent='Fecha elegida: '+displayDate(moveDate);
+
+  let sch=scheduleFor(moveDate);
+
+  if(!sch.open){
+    $('moveHint').textContent='Ese día está cerrado.';
+    return;
+  }
+
+  let duration=Number(movingReservation.duration_minutes||40);
+  let start=mins(sch.start);
+  let end=mins(sch.end);
+  let slots=[];
+
+  for(let t=start;t+duration<=end;t+=40){
+    let hh=String(Math.floor(t/60)).padStart(2,'0');
+    let mm=String(t%60).padStart(2,'0');
+    let v=hh+':'+mm;
+    let free=isSlotFree(moveDate,v,duration);
+
+    slots.push({v,free});
+  }
+
+  if(!slots.length){
+    $('moveHint').textContent='No hay horarios para esta fecha.';
+    return;
+  }
+
+  $('moveHint').textContent='Elegí un horario disponible. Los horarios grises están ocupados.';
+
+  slots.forEach(s=>{
+    let b=document.createElement('button');
+
+    b.className='slot';
+    b.textContent=s.v;
+
+    if(!s.free){
+      b.classList.add('busy');
+      b.disabled=true;
+      b.title='Horario ocupado o bloqueado';
+    }else{
+      if(moveTime===s.v)b.classList.add('chosen');
+
+      b.onclick=()=>{
+        moveTime=s.v;
+        renderMoveSlots();
+      };
+    }
+
+    box.append(b);
+  });
+
+  $('saveMove').disabled=!moveTime;
+}
 async function openReschedule(r){movingReservation=r;moveDate=null;moveTime=null;moveMonth=new Date();moveMonth.setDate(1);moveReservations=[];$('moveCustomer').textContent=`${r.customer_name} · ${r.service_name} · Turno actual: ${displayDate(r.booking_date)} ${displayTime(r.booking_time)}`;$('rescheduleModal').classList.remove('hidden');$('moveHint').textContent='Consultando horarios...';$('moveSlots').innerHTML='';$('saveMove').disabled=true;try{await Promise.all([loadScheduleData(),loadMoveReservations()]);renderMoveCalendar();renderMoveSlots()}catch(e){$('moveHint').textContent=e.message+' No se puede mostrar disponibilidad con seguridad.'}}
 function closeReschedule(){$('rescheduleModal').classList.add('hidden');movingReservation=null;moveDate=null;moveTime=null}
-async function saveReschedule(){if(!movingReservation||!moveDate||!moveTime)return;if(!isSlotFree(moveDate,moveTime,Number(movingReservation.duration_minutes||40))){alert('Ese horario ya no está disponible. Elegí otro.');renderMoveSlots();return}if(!confirm(`¿Cambiar el turno a ${displayDate(moveDate)} a las ${moveTime}?`))return;let r=movingReservation;clearWhatsApp();$('saveMove').disabled=true;let {data,error}=await db.rpc('reschedule_admin_booking',{p_reservation_id:r.reservation_id,p_new_date:moveDate,p_new_time:moveTime});if(error||data!==true){alert('No se pudo cambiar el turno: '+(error?.message||'El horario dejó de estar disponible.'));$('message').textContent='No se realizó ningún cambio.';$('saveMove').disabled=false;return}let d=moveDate,t=moveTime;closeReschedule();whatsapp(r.customer_phone,customerMessage(r,'Queremos consultarte si te queda bien el nuevo día y horario de tu turno. Por favor, avisanos si te sirve el cambio. ¡Muchas gracias por elegirnos!',d,t));selectedDate=new Date(d+'T12:00:00');shown=new Date(selectedDate.getFullYear(),selectedDate.getMonth(),1);await Promise.all([loadReservations(),loadHistory()])}
+async function saveReschedule(){
+  if(!movingReservation||!moveDate||!moveTime)return;
+
+  if(!isSlotFree(moveDate,moveTime,Number(movingReservation.duration_minutes||40))){
+    alert('Ese horario ya no está disponible. Elegí otro.');
+    renderMoveSlots();
+    return;
+  }
+
+  if(!confirm(`¿Cambiar el turno a ${displayDate(moveDate)} a las ${moveTime}?`))return;
+
+  let r=movingReservation;
+  let d=moveDate;
+  let t=moveTime;
+
+  clearWhatsApp();
+  $('saveMove').disabled=true;
+
+  let {data,error}=await db.rpc('reschedule_admin_booking',{
+    p_reservation_id:r.reservation_id,
+    p_new_date:d,
+    p_new_time:t
+  });
+
+  if(error||data!==true){
+    alert('No se pudo cambiar el turno: '+(error?.message||'El horario dejó de estar disponible.'));
+    $('message').textContent='No se realizó ningún cambio.';
+    $('saveMove').disabled=false;
+    return;
+  }
+
+  closeReschedule();
+
+  let msg=[
+    '¡Hola! ¿Cómo estás? Queríamos avisarte que, por inconvenientes, el barbero no podrá atenderte en el horario acordado.',
+    '',
+    'Por eso, queríamos proponerte cambiar tu turno para:',
+    '',
+    '📅 Nuevo día: '+displayDate(d),
+    '🕒 Nuevo horario: '+displayTime(t),
+    '',
+    '¿Te parece bien este cambio? Por favor, confirmános si te sirve.',
+    '',
+    'En caso de que no puedas, no hay problema. Podés proponernos otra fecha y horario y buscamos una alternativa.',
+    '',
+    '¡Disculpá las molestias y muchas gracias por tu comprensión!',
+    '',
+    'JC.STUDIO'
+  ].join('\n');
+
+  whatsapp(r.customer_phone,msg);
+
+  selectedDate=new Date(d+'T12:00:00');
+  shown=new Date(selectedDate.getFullYear(),selectedDate.getMonth(),1);
+
+  await Promise.all([loadReservations(),loadHistory()]);
+}
 
 $('loginBtn').onclick=async()=>{let email=$('email').value.trim(),password=$('password').value;$('loginMessage').textContent='Ingresando...';let {error}=await db.auth.signInWithPassword({email,password});if(error){$('loginMessage').textContent='Error: '+error.message;return}await openAdmin()};
 async function openAdmin(){let {data,error}=await db.auth.getSession();if(error||!data.session)return;$('loginPanel').classList.add('hidden');$('adminPanel').classList.remove('hidden');await Promise.all([loadReservations(),loadHistory()]);if($('reservations').textContent.includes('Error al cargar')){$('adminPanel').classList.add('hidden');$('loginPanel').classList.remove('hidden');$('loginMessage').textContent='No se pudo verificar el acceso de administrador.';await db.auth.signOut()}}
