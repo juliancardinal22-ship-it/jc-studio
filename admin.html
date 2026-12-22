@@ -207,7 +207,15 @@ button:disabled {opacity:.5;cursor:not-allowed}
 'use strict';
 
 const SUPABASE_URL = 'https://hglefzrfeafrtuogjzec.supabase.co';
-const SUPABASE_KEY = 'REEMPLAZAR_POR_LA_MISMA_CLAVE_PUBLICA_QUE_TENIAS';
+const SUPABASE_KEY = 'const SUPABASE_URL = 'https://hglefzrfeafrtuogjzec.supabase.co';
+
+const db = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
+
+const $ = id => document.getElementById(id);
+';
 
 const db = window.supabase.createClient(
   SUPABASE_URL,
