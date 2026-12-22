@@ -64,6 +64,7 @@ function mins(t){let [h,m]=String(t).slice(0,5).split(':').map(Number);return h*
 function overlaps(a,b,c,d){return a<d&&c<b}
 function isSlotFree(k,time,duration){let start=mins(time),end=start+duration,sch=scheduleFor(k);if(!sch.open||!sch.start||!sch.end||start<mins(sch.start)||end>mins(sch.end))return false;let dt=new Date(k+'T12:00:00');if(dt<localToday())return false;if(k===dateKey(new Date())&&start<=new Date().getHours()*60+new Date().getMinutes())return false;if(timeBlocks.some(x=>x.block_date===k&&overlaps(start,end,mins(x.start_time),mins(x.end_time))))return false;return !moveReservations.some(x=>x.reservation_id!==movingReservation?.reservation_id&&ACTIVE.includes(x.reservation_status)&&x.booking_date===k&&overlaps(start,end,mins(x.booking_time),mins(x.booking_time)+Number(x.duration_minutes||40)))}
 async function loadMoveReservations(){let from=dateKey(moveMonth),to=dateKey(new Date(moveMonth.getFullYear(),moveMonth.getMonth()+1,0));let {data,error}=await db.rpc('get_admin_reservations',{p_from:from,p_to:to});if(error)throw new Error('No se pudieron consultar los turnos ocupados: '+error.message);moveReservations=data||[]}
+
 function renderMoveCalendar(){
   let y=moveMonth.getFullYear(),m=moveMonth.getMonth();
 
@@ -108,6 +109,8 @@ function renderMoveCalendar(){
     $('moveCalendar').append(b);
   }
 }
+
+function renderMoveSlots(){
   let box=$('moveSlots');
   box.innerHTML='';
   $('saveMove').disabled=true;
@@ -137,7 +140,6 @@ function renderMoveCalendar(){
     let mm=String(t%60).padStart(2,'0');
     let v=hh+':'+mm;
     let free=isSlotFree(moveDate,v,duration);
-
     slots.push({v,free});
   }
 
@@ -150,7 +152,6 @@ function renderMoveCalendar(){
 
   slots.forEach(s=>{
     let b=document.createElement('button');
-
     b.className='slot';
     b.textContent=s.v;
 
@@ -172,8 +173,7 @@ function renderMoveCalendar(){
 
   $('saveMove').disabled=!moveTime;
 }
-async function openReschedule(r){movingReservation=r;moveDate=null;moveTime=null;moveMonth=new Date();moveMonth.setDate(1);moveReservations=[];$('moveCustomer').textContent=`${r.customer_name} · ${r.service_name} · Turno actual: ${displayDate(r.booking_date)} ${displayTime(r.booking_time)}`;$('rescheduleModal').classList.remove('hidden');$('moveHint').textContent='Consultando horarios...';$('moveSlots').innerHTML='';$('saveMove').disabled=true;try{await Promise.all([loadScheduleData(),loadMoveReservations()]);renderMoveCalendar();renderMoveSlots()}catch(e){$('moveHint').textContent=e.message+' No se puede mostrar disponibilidad con seguridad.'}}
-function closeReschedule(){$('rescheduleModal').classList.add('hidden');movingReservation=null;moveDate=null;moveTime=null}
+
 async function saveReschedule(){
   if(!movingReservation||!moveDate||!moveTime)return;
 
