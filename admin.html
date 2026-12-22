@@ -1,0 +1,498 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JC.STUDIO | Administración</title>
+<style>
+:root {
+  --cream:#f4efe6;
+  --paper:#fffdf8;
+  --ink:#171717;
+  --gold:#b08a4a;
+  --muted:#776f64;
+}
+* {box-sizing:border-box}
+body {
+  margin:0;
+  background:var(--cream);
+  color:var(--ink);
+  font-family:Arial,sans-serif;
+}
+header {
+  background:var(--ink);
+  color:var(--cream);
+  padding:25px 15px;
+  text-align:center;
+}
+.logo {font-size:27px;letter-spacing:4px;font-weight:bold}
+.sub {color:#d2b987;font-size:11px;letter-spacing:3px;margin-top:7px}
+main {max-width:850px;margin:25px auto;padding:0 14px}
+.panel {
+  background:var(--paper);
+  border:1px solid #e4dccf;
+  border-radius:14px;
+  padding:20px;
+  margin-bottom:16px;
+}
+h2 {font-size:17px;margin:0 0 15px}
+label {display:block;font-size:13px;margin:12px 0 6px;color:var(--muted)}
+input,select {
+  width:100%;
+  padding:12px;
+  border:1px solid #d9d0c2;
+  border-radius:8px;
+  font-size:15px;
+  background:white;
+}
+button,.wa {
+  border:0;
+  border-radius:8px;
+  padding:12px 15px;
+  cursor:pointer;
+  font-weight:bold;
+  font-size:13px;
+}
+.primary {background:var(--ink);color:white}
+.secondary {background:#eee7dc;color:var(--ink)}
+.danger {background:#f2d9d4;color:#8c2929}
+button:disabled {opacity:.5}
+.hidden {display:none!important}
+.row {display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.month {font-weight:bold;text-align:center;flex:1}
+.week,.days {
+  display:grid;
+  grid-template-columns:repeat(7,1fr);
+  gap:5px;
+}
+.week div {text-align:center;font-size:11px;color:var(--muted);padding:8px 0}
+.day {
+  background:#f3eee5;
+  min-height:39px;
+  padding:5px;
+}
+.day.selected {background:var(--ink);color:white}
+.day.has {outline:2px solid var(--gold)}
+.booking {
+  border:1px solid #e4dccf;
+  border-radius:10px;
+  padding:14px;
+  margin:10px 0;
+}
+.booking strong {display:block;margin-bottom:6px}
+.meta {font-size:13px;color:var(--muted);line-height:1.7}
+.status {font-size:12px;font-weight:bold;margin:7px 0}
+.actions {display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}
+.wa {display:inline-block;background:#1d7545;color:white;text-decoration:none;margin-top:10px}
+#message {font-size:13px;color:var(--muted);margin-top:12px}
+@media(max-width:450px) {
+  .panel {padding:15px}
+  .day {min-height:34px;padding:3px}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">JC.STUDIO</div>
+  <div class="sub">PANEL DE ADMINISTRACIÓN</div>
+</header>
+
+<main>
+
+<section class="panel" id="loginPanel">
+  <h2>Acceso privado</h2>
+  <label>Correo electrónico</label>
+  <input id="email" type="email" autocomplete="username">
+  <label>Contraseña</label>
+  <input id="password" type="password" autocomplete="current-password">
+  <button class="primary" id="loginBtn" style="width:100%;margin-top:15px">
+    INICIAR SESIÓN
+  </button>
+  <p id="loginMessage"></p>
+</section>
+
+<section id="adminPanel" class="hidden">
+
+  <section class="panel">
+    <div class="row" style="justify-content:space-between">
+      <h2>Calendario de turnos</h2>
+      <button class="secondary" id="logoutBtn">Cerrar sesión</button>
+    </div>
+
+    <div class="row" style="margin:15px 0">
+      <button class="secondary" id="prevMonth">‹</button>
+      <div class="month" id="monthName"></div>
+      <button class="secondary" id="nextMonth">›</button>
+    </div>
+
+    <div class="week">
+      <div>DOM</div><div>LUN</div><div>MAR</div>
+      <div>MIÉ</div><div>JUE</div><div>VIE</div><div>SÁB</div>
+    </div>
+
+    <div class="days" id="calendar"></div>
+    <p class="meta" id="selectedLabel"></p>
+  </section>
+
+  <section class="panel">
+    <h2>Reservas del día</h2>
+    <div id="reservations">Cargando reservas...</div>
+  </section>
+
+  <section class="panel">
+    <h2>Mensaje de WhatsApp</h2>
+    <p class="meta">Después de confirmar, cancelar o cambiar un turno, acá aparecerá el mensaje preparado para el cliente.</p>
+    <a id="whatsappLink" class="wa hidden" target="_blank" rel="noopener">
+      ABRIR WHATSAPP
+    </a>
+  </section>
+
+</section>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+'use strict';
+
+const SUPABASE_URL = 'https://hglefzrfeafrtuogjzec.supabase.co';
+const SUPABASE_KEY = 'sb_publishable_21s2_PNqYtMBcFRTQeGIbg_n2k6jv_6';
+
+const db = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
+
+const $ = id => document.getElementById(id);
+
+const months = [
+  'Enero','Febrero','Marzo','Abril','Mayo','Junio',
+  'Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'
+];
+
+let shown = new Date();
+shown.setDate(1);
+
+let selectedDate = new Date();
+let reservations = [];
+
+function dateKey(d) {
+  return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+}
+
+function displayDate(date) {
+  const [y,m,d] = date.split('-');
+  return `${d}/${m}/${y}`;
+}
+
+function whatsapp(phone, message) {
+  let number = String(phone || '').replace(/\D/g,'');
+  if (number.startsWith('0')) number = number.slice(1);
+  if (number.length === 10) number = '549' + number;
+  if (number.startsWith('54') && !number.startsWith('549')) {
+    number = '549' + number.slice(2);
+  }
+
+  if (!number) {
+    alert('No hay teléfono válido para este cliente.');
+    return;
+  }
+
+  $('whatsappLink').href =
+    'https://wa.me/' + number + '?text=' + encodeURIComponent(message);
+
+  $('whatsappLink').classList.remove('hidden');
+}
+
+function renderCalendar() {
+  $('monthName').textContent =
+    months[shown.getMonth()] + ' ' + shown.getFullYear();
+
+  $('calendar').innerHTML = '';
+
+  const first = new Date(shown.getFullYear(),shown.getMonth(),1).getDay();
+  const total = new Date(shown.getFullYear(),shown.getMonth()+1,0).getDate();
+
+  for (let i=0;i<first;i++) {
+    $('calendar').append(document.createElement('span'));
+  }
+
+  for (let n=1;n<=total;n++) {
+    const d = new Date(shown.getFullYear(),shown.getMonth(),n);
+    const key = dateKey(d);
+
+    const button = document.createElement('button');
+    button.className = 'day';
+    button.textContent = n;
+
+    if (dateKey(selectedDate) === key) {
+      button.classList.add('selected');
+    }
+
+    if (reservations.some(r => r.booking_date === key)) {
+      button.classList.add('has');
+    }
+
+    button.onclick = () => {
+      selectedDate = d;
+      renderCalendar();
+      renderReservations();
+    };
+
+    $('calendar').append(button);
+  }
+
+  $('selectedLabel').textContent =
+    'Día seleccionado: ' + displayDate(dateKey(selectedDate));
+}
+
+async function loadReservations() {
+  $('reservations').textContent = 'Cargando reservas...';
+
+  const from = dateKey(shown);
+  const to = dateKey(
+    new Date(shown.getFullYear(),shown.getMonth()+1,0)
+  );
+
+  const {data,error} = await db.rpc('get_admin_reservations',{
+    p_from:from,
+    p_to:to
+  });
+
+  if (error) {
+    $('reservations').textContent =
+      'Error al cargar reservas: ' + error.message;
+    return;
+  }
+
+  reservations = data || [];
+  renderCalendar();
+  renderReservations();
+}
+
+function renderReservations() {
+  const key = dateKey(selectedDate);
+
+  const list = reservations.filter(r => r.booking_date === key)
+    .sort((a,b) => a.booking_time.localeCompare(b.booking_time));
+
+  $('reservations').innerHTML = '';
+
+  if (!list.length) {
+    $('reservations').textContent = 'No hay turnos para este día.';
+    return;
+  }
+
+  list.forEach(r => {
+    const card = document.createElement('div');
+    card.className = 'booking';
+
+    const title = document.createElement('strong');
+    title.textContent = r.customer_name;
+
+    const info = document.createElement('div');
+    info.className = 'meta';
+    info.textContent =
+      'Horario: ' + String(r.booking_time).slice(0,5) +
+      ' · Servicio: ' + r.service_name +
+      ' · Precio: $' + r.price +
+      ' · Teléfono: ' + r.customer_phone;
+
+    const status = document.createElement('div');
+    status.className = 'status';
+    status.textContent = 'Estado: ' + r.reservation_status;
+
+    card.append(title,info,status);
+
+    const actions = document.createElement('div');
+    actions.className = 'actions';
+
+    if (r.reservation_status === 'pending') {
+      const confirm = document.createElement('button');
+      confirm.className = 'primary';
+      confirm.textContent = 'Confirmar';
+      confirm.onclick = () => changeStatus(r,'confirmed');
+      actions.append(confirm);
+    }
+
+    if (['pending','confirmed'].includes(r.reservation_status)) {
+      const cancel = document.createElement('button');
+      cancel.className = 'danger';
+      cancel.textContent = 'Cancelar';
+      cancel.onclick = () => changeStatus(r,'cancelled');
+
+      const move = document.createElement('button');
+      move.className = 'secondary';
+      move.textContent = 'Cambiar turno';
+      move.onclick = () => reschedule(r);
+
+      actions.append(cancel,move);
+    }
+
+    card.append(actions);
+    $('reservations').append(card);
+  });
+}
+
+function customerMessage(r, action, date, time) {
+  return [
+    'Hola ' + r.customer_name + ', te escribimos de JC.STUDIO.',
+    '',
+    action,
+    'Servicio: ' + r.service_name,
+    'Fecha: ' + displayDate(date),
+    'Horario: ' + time
+  ].join('\n');
+}
+
+async function changeStatus(r,newStatus) {
+  const label = newStatus === 'confirmed' ? 'confirmar' : 'cancelar';
+
+  if (!confirm('¿Querés ' + label + ' este turno?')) return;
+
+  const {data,error} = await db.rpc('update_reservation_status',{
+    p_reservation_id:r.reservation_id,
+    p_new_status:newStatus
+  });
+
+  if (error) {
+    alert('No se pudo actualizar: ' + error.message);
+    return;
+  }
+
+  if (!data) {
+    alert('No se encontró la reserva.');
+    return;
+  }
+
+  const action = newStatus === 'confirmed'
+    ? 'Tu turno fue confirmado.'
+    : 'Tu turno fue cancelado.';
+
+  whatsapp(
+    r.customer_phone,
+    customerMessage(r,action,r.booking_date,String(r.booking_time).slice(0,5))
+  );
+
+  await loadReservations();
+}
+
+async function reschedule(r) {
+  const newDate = prompt(
+    'Nueva fecha (AAAA-MM-DD):',
+    r.booking_date
+  );
+  if (!newDate) return;
+
+  const newTime = prompt(
+    'Nuevo horario (HH:MM):',
+    String(r.booking_time).slice(0,5)
+  );
+  if (!newTime) return;
+
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(newDate) ||
+      !/^\d{2}:\d{2}$/.test(newTime)) {
+    alert('Revisá el formato de fecha y horario.');
+    return;
+  }
+
+  if (!confirm('¿Cambiar el turno a ' +
+    displayDate(newDate) + ' a las ' + newTime + '?')) return;
+
+  const {data,error} = await db.rpc('reschedule_admin_booking',{
+    p_reservation_id:r.reservation_id,
+    p_new_date:newDate,
+    p_new_time:newTime
+  });
+
+  if (error) {
+    alert('No se pudo cambiar el turno: ' + error.message);
+    return;
+  }
+
+  if (!data) {
+    alert('No se pudo actualizar la reserva.');
+    return;
+  }
+
+  whatsapp(
+    r.customer_phone,
+    customerMessage(
+      r,
+      'Tu turno fue cambiado. Este es el nuevo horario:',
+      newDate,
+      newTime
+    )
+  );
+
+  selectedDate = new Date(newDate + 'T12:00:00');
+  shown = new Date(selectedDate.getFullYear(),selectedDate.getMonth(),1);
+
+  await loadReservations();
+}
+
+$('loginBtn').onclick = async () => {
+  const email = $('email').value.trim();
+  const password = $('password').value;
+
+  $('loginMessage').textContent = 'Ingresando...';
+
+  const {data,error} = await db.auth.signInWithPassword({
+    email,
+    password
+  });
+
+  if (error) {
+    $('loginMessage').textContent = 'Error: ' + error.message;
+    return;
+  }
+
+  await openAdmin();
+};
+
+async function openAdmin() {
+  const {data,error} = await db.auth.getSession();
+
+  if (error || !data.session) return;
+
+  $('loginPanel').classList.add('hidden');
+  $('adminPanel').classList.remove('hidden');
+
+  await loadReservations();
+
+  if ($('reservations').textContent.includes('Error al cargar')) {
+    $('adminPanel').classList.add('hidden');
+    $('loginPanel').classList.remove('hidden');
+    $('loginMessage').textContent =
+      'No se pudo verificar el acceso de administrador.';
+    await db.auth.signOut();
+  }
+}
+
+$('logoutBtn').onclick = async () => {
+  await db.auth.signOut();
+  $('adminPanel').classList.add('hidden');
+  $('loginPanel').classList.remove('hidden');
+  $('password').value = '';
+};
+
+$('prevMonth').onclick = async () => {
+  shown.setMonth(shown.getMonth()-1);
+  selectedDate = new Date(shown.getFullYear(),shown.getMonth(),1);
+  await loadReservations();
+};
+
+$('nextMonth').onclick = async () => {
+  shown.setMonth(shown.getMonth()+1);
+  selectedDate = new Date(shown.getFullYear(),shown.getMonth(),1);
+  await loadReservations();
+};
+
+(async () => {
+  const {data} = await db.auth.getSession();
+  if (data.session) await openAdmin();
+})();
+</script>
+</body>
+</html>
