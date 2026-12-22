@@ -5,7 +5,27 @@
 <title>JC.STUDIO | Administración</title>
 <style>
 :root{--cream:#f4efe6;--paper:#fffdf8;--ink:#171717;--gold:#b08a4a;--muted:#776f64;--green:#e5eadf;--red:#f2d9d4}
-*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font-family:Arial,sans-serif}header{background:var(--ink);color:var(--cream);padding:25px 15px;text-align:center}.logo{font-size:27px;letter-spacing:4px;font-weight:bold}.sub{color:#d2b987;font-size:11px;letter-spacing:3px;margin-top:7px}main{max-width:950px;margin:25px auto;padding:0 14px}.panel{background:var(--paper);border:1px solid #e4dccf;border-radius:14px;padding:20px;margin-bottom:16px}h2{font-size:21px;margin:0 0 15px}label{display:block;font-size:14px;margin:12px 0 6px;color:var(--muted)}input,select{width:100%;padding:13px;border:1px solid #d9d0c2;border-radius:8px;font-size:16px;background:white}button,.wa{border:0;border-radius:8px;padding:13px 16px;cursor:pointer;font-weight:bold;font-size:15px}.primary{background:var(--ink);color:white}.secondary{background:#eee7dc;color:var(--ink)}.danger{background:var(--red);color:#8c2929}.undo{background:var(--green);color:#34532e}button:disabled{opacity:.5;cursor:not-allowed}.hidden{display:none!important}.row{display:flex;gap:9px;flex-wrap:wrap;align-items:center}.month{font-weight:bold;text-align:center;flex:1;font-size:17px}.week,.days{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}.week div{text-align:center;font-size:12px;color:var(--muted);padding:8px 0}.day{background:#f3eee5;min-height:45px;font-size:15px;padding:5px}.day.selected{background:var(--ink);color:white}.day.has{outline:2px solid var(--gold)}.day:disabled{opacity:.35;cursor:not-allowed}.day.past{background:#ded8ce;color:#8b847a;text-decoration:line-through}.day.closed{background:#ded8ce;color:#8b847a}.booking,.history-item,.block-item{border:1px solid #e4dccf;border-radius:10px;padding:15px;margin:10px 0}.history-item.undone{opacity:.7;background:#f5f2eb}.booking strong,.history-item strong{display:block;margin-bottom:7px}.meta{font-size:14px;color:var(--muted);line-height:1.7;white-space:pre-line}.status{font-size:13px;font-weight:bold;margin:8px 0}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.wa{display:inline-block;background:#1d7545;color:white;text-decoration:none;margin-top:10px}#message,#historyMessage,#loginMessage,#blockMessage{font-size:14px;color:var(--muted);margin-top:12px;line-height:1.5}#messageText{white-space:pre-wrap;background:#f3eee5;padding:14px;border-radius:8px;font-size:15px;line-height:1.6;margin-top:12px}.section-note{color:var(--muted);font-size:13px;line-height:1.5;margin-top:-7px}.modal-backdrop{position:fixed;inset:0;background:#0009;z-index:10;display:flex;align-items:center;justify-content:center;padding:14px}.modal{background:var(--paper);border-radius:15px;padding:20px;width:min(620px,100%);max-height:92vh;overflow:auto}.slot-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}.slot{background:#eee7dc;color:var(--ink)}.slot.chosen{background:var(--ink);color:white}.slot.busy{background:#ded8ce;color:#8b847a;text-decoration:line-through;opacity:1}.hint{font-size:13px;color:var(--muted);line-height:1.5}.modal-actions{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;margin-top:18px}.move-legend{display:flex;flex-wrap:wrap;gap:12px;margin:12px 0;font-size:12px;color:var(--muted)}.move-legend span{display:flex;align-items:center;gap:6px}.move-swatch{width:12px;height:12px;border-radius:3px;display:inline-block}.move-swatch.available{background:#f3eee5;border:1px solid #d9d0c2}.move-swatch.closed,.move-swatch.busy{background:#ded8ce}.move-swatch.selected{background:#171717}
+*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font-family:Arial,sans-serif}header{background:var(--ink);color:var(--cream);padding:25px 15px;text-align:center}.logo{font-size:27px;letter-spacing:4px;font-weight:bold}.sub{color:#d2b987;font-size:11px;letter-spacing:3px;margin-top:7px}main{max-width:950px;margin:25px auto;padding:0 14px}.panel{background:var(--paper);border:1px solid #e4dccf;border-radius:14px;padding:20px;margin-bottom:16px}h2{font-size:21px;margin:0 0 15px}label{display:block;font-size:14px;margin:12px 0 6px;color:var(--muted)}input,select{width:100%;padding:13px;border:1px solid #d9d0c2;border-radius:8px;font-size:16px;background:white}button,.wa{border:0;border-radius:8px;padding:13px 16px;cursor:pointer;font-weight:bold;font-size:15px}.primary{background:var(--ink);color:white}.secondary{background:#eee7dc;color:var(--ink)}.danger{background:var(--red);color:#8c2929}.undo{background:var(--green);color:#34532e}button:disabled{opacity:.5;cursor:not-allowed}.hidden{display:none!important}.row{display:flex;gap:9px;flex-wrap:wrap;align-items:center}.month{font-weight:bold;text-align:center;flex:1;font-size:17px}.week,.days{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}.week div{text-align:center;font-size:12px;color:var(--muted);padding:8px 0}.day{
+  background:#f3eee5;
+  min-height:45px;
+  font-size:15px;
+  padding:5px;
+  position:relative;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:3px;
+}
+.day.selected{outline:3px solid var(--ink);outline-offset:1px}
+.day.has{font-weight:bold}
+.day.green{background:#bfe5c5;color:#174d27}
+.day.yellow{background:#fff0a8;color:#705500}
+.day.blue{background:#b9d9fa;color:#174878}
+.day.red{background:#f3b9b9;color:#811f1f}
+.day.gray{background:#e5e5e5;color:#555}
+.day-count{font-size:9px;font-weight:bold;line-height:1.1}
+.day:disabled{opacity:.65;cursor:not-allowed}.day.past{background:#ded8ce;color:#8b847a;text-decoration:line-through}.day.closed{background:#ded8ce;color:#8b847a}.booking,.history-item,.block-item{border:1px solid #e4dccf;border-radius:10px;padding:15px;margin:10px 0}.history-item.undone{opacity:.7;background:#f5f2eb}.booking strong,.history-item strong{display:block;margin-bottom:7px}.meta{font-size:14px;color:var(--muted);line-height:1.7;white-space:pre-line}.status{font-size:13px;font-weight:bold;margin:8px 0}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.wa{display:inline-block;background:#1d7545;color:white;text-decoration:none;margin-top:10px}#message,#historyMessage,#loginMessage,#blockMessage{font-size:14px;color:var(--muted);margin-top:12px;line-height:1.5}#messageText{white-space:pre-wrap;background:#f3eee5;padding:14px;border-radius:8px;font-size:15px;line-height:1.6;margin-top:12px}.section-note{color:var(--muted);font-size:13px;line-height:1.5;margin-top:-7px}.modal-backdrop{position:fixed;inset:0;background:#0009;z-index:10;display:flex;align-items:center;justify-content:center;padding:14px}.modal{background:var(--paper);border-radius:15px;padding:20px;width:min(620px,100%);max-height:92vh;overflow:auto}.slot-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}.slot{background:#eee7dc;color:var(--ink)}.slot.chosen{background:var(--ink);color:white}.slot.busy{background:#ded8ce;color:#8b847a;text-decoration:line-through;opacity:1}.hint{font-size:13px;color:var(--muted);line-height:1.5}.modal-actions{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;margin-top:18px}.move-legend{display:flex;flex-wrap:wrap;gap:12px;margin:12px 0;font-size:12px;color:var(--muted)}.move-legend span{display:flex;align-items:center;gap:6px}.move-swatch{width:12px;height:12px;border-radius:3px;display:inline-block}.move-swatch.available{background:#f3eee5;border:1px solid #d9d0c2}.move-swatch.closed,.move-swatch.busy{background:#ded8ce}.move-swatch.selected{background:#171717}
 @media(max-width:480px){.panel{padding:15px}.day{min-height:39px;padding:3px}.slot-grid{grid-template-columns:repeat(2,1fr)}h2{font-size:19px}}
 </style>
 </head>
@@ -50,8 +70,105 @@ async function loadReservations(){ $('reservations').textContent='Cargando reser
 async function loadHistory(){ $('history').textContent='Cargando historial...';$('historyMessage').textContent='';let {data,error}=await db.rpc('get_reservation_history');if(error){$('history').textContent='No se pudo cargar el historial: '+error.message;return}historyItems=data||[];renderHistory()}
 function renderBlockPermissions(){let state=v=>v===true?'permitido':v===false?'denegado':'sin probar';$('blockPermissions').textContent='Permisos reales de Supabase — lectura: '+state(blockPermissionState.read)+' · guardar: '+state(blockPermissionState.insert)+' · eliminar: '+state(blockPermissionState.delete)+'. Guardar y eliminar se confirman únicamente al realizar esas acciones.'}
 function markBlockPermission(action,ok){blockPermissionState[action]=ok;renderBlockPermissions()}
-async function loadScheduleData(){let results=await Promise.all([db.from('weekly_hours').select('day_of_week,opening_time,closing_time,is_open'),db.from('special_dates').select('special_date,is_open,opening_time,closing_time'),db.from('time_blocks').select('id,block_date,start_time,end_time,reason,created_at')]);let names=['horarios semanales','fechas especiales','bloqueos'];for(let i=0;i<results.length;i++)if(results[i].error){if(i===2)markBlockPermission('read',false);throw new Error('No se pudieron consultar '+names[i]+': '+results[i].error.message)}markBlockPermission('read',true);weeklyHours=results[0].data||[];specialDates=results[1].data||[];timeBlocks=results[2].data||[];renderBlocks()}
-function renderCalendar(){$('monthName').textContent=months[shown.getMonth()]+' '+shown.getFullYear();$('calendar').innerHTML='';let first=new Date(shown.getFullYear(),shown.getMonth(),1).getDay(),total=new Date(shown.getFullYear(),shown.getMonth()+1,0).getDate();for(let i=0;i<first;i++)$('calendar').append(document.createElement('span'));for(let n=1;n<=total;n++){let d=new Date(shown.getFullYear(),shown.getMonth(),n),k=dateKey(d),b=document.createElement('button');b.className='day';b.textContent=n;if(dateKey(selectedDate)===k)b.classList.add('selected');if(reservations.some(r=>r.booking_date===k))b.classList.add('has');if(d<localToday()){b.classList.add('past');b.disabled=true}b.onclick=()=>{selectedDate=d;$('blockDate').value=k;renderCalendar();renderReservations();renderBlocks()};$('calendar').append(b)}$('selectedLabel').textContent='Día seleccionado: '+displayDate(dateKey(selectedDate))}
+async function loadScheduleData(){
+  let results=await Promise.all([
+    db.from('weekly_hours').select('day_of_week,opening_time,closing_time,is_open'),
+    db.from('special_dates').select('special_date,is_open,opening_time,closing_time'),
+    db.from('time_blocks').select('id,block_date,start_time,end_time,reason,created_at')
+  ]);
+
+  let names=['horarios semanales','fechas especiales','bloqueos'];
+
+  for(let i=0;i<results.length;i++){
+    if(results[i].error){
+      if(i===2)markBlockPermission('read',false);
+      throw new Error('No se pudieron consultar '+names[i]+': '+results[i].error.message);
+    }
+  }
+
+  markBlockPermission('read',true);
+  weeklyHours=results[0].data||[];
+  specialDates=results[1].data||[];
+  timeBlocks=results[2].data||[];
+
+  renderBlocks();
+  renderCalendar();
+}
+
+function renderCalendar(){
+  $('monthName').textContent=months[shown.getMonth()]+' '+shown.getFullYear();
+  $('calendar').innerHTML='';
+
+  let first=new Date(shown.getFullYear(),shown.getMonth(),1).getDay();
+  let total=new Date(shown.getFullYear(),shown.getMonth()+1,0).getDate();
+
+  for(let i=0;i<first;i++){
+    $('calendar').append(document.createElement('span'));
+  }
+
+  for(let n=1;n<=total;n++){
+    let d=new Date(shown.getFullYear(),shown.getMonth(),n);
+    let k=dateKey(d);
+    let b=document.createElement('button');
+    b.className='day';
+
+    let dayReservations=reservations.filter(r=>
+      r.booking_date===k && ACTIVE.includes(r.reservation_status)
+    );
+
+    let count=dayReservations.length;
+    let pending=dayReservations.some(r=>r.reservation_status==='pending');
+    let confirmed=dayReservations.some(r=>r.reservation_status==='confirmed');
+
+    let blocked=timeBlocks.some(x=>
+      x.block_date===k &&
+      mins(x.start_time)===0 &&
+      mins(x.end_time)>=1439
+    );
+
+    b.textContent=n;
+
+    if(blocked){
+      b.classList.add('red');
+    }else if(count>=2){
+      b.classList.add('green');
+    }else if(pending){
+      b.classList.add('yellow');
+    }else if(confirmed){
+      b.classList.add('blue');
+    }else{
+      b.classList.add('gray');
+    }
+
+    if(count>0){
+      let label=document.createElement('span');
+      label.className='day-count';
+      label.textContent=count===1?'1 turno':count+' turnos';
+      b.append(label);
+    }
+
+    if(dateKey(selectedDate)===k){
+      b.classList.add('selected');
+    }
+
+    if(d<localToday()){
+      b.classList.add('past');
+      b.disabled=true;
+    }
+
+    b.onclick=()=>{
+      selectedDate=d;
+      $('blockDate').value=k;
+      renderCalendar();
+      renderReservations();
+      renderBlocks();
+    };
+
+    $('calendar').append(b);
+  }
+
+  $('selectedLabel').textContent='Día seleccionado: '+displayDate(dateKey(selectedDate));
+}
 function renderReservations(){let key=dateKey(selectedDate),list=reservations.filter(r=>r.booking_date===key).sort((a,b)=>a.booking_time.localeCompare(b.booking_time));$('reservations').innerHTML='';if(!list.length){$('reservations').textContent='No hay turnos para este día.';return}list.forEach(r=>{let c=document.createElement('div');c.className='booking';let t=document.createElement('strong');t.textContent=r.customer_name;let i=document.createElement('div');i.className='meta';i.textContent=`Horario: ${displayTime(r.booking_time)} · Servicio: ${r.service_name} · Precio: $${r.price} · Teléfono: ${r.customer_phone}`;let s=document.createElement('div');s.className='status';s.textContent='Estado: '+statusLabel(r.reservation_status);c.append(t,i,s);let a=document.createElement('div');a.className='actions';if(r.reservation_status==='pending'){let b=document.createElement('button');b.className='primary';b.textContent='Confirmar';b.onclick=()=>changeStatus(r,'confirmed');a.append(b)}if(ACTIVE.includes(r.reservation_status)){let x=document.createElement('button');x.className='danger';x.textContent='Cancelar';x.onclick=()=>changeStatus(r,'cancelled');let m=document.createElement('button');m.className='secondary';m.textContent='Cambiar turno';m.onclick=()=>openReschedule(r);a.append(x,m)}c.append(a);$('reservations').append(c)})}
 function hasLaterHistoryChange(it) {
   const currentTime = new Date(it.created_at).getTime();
