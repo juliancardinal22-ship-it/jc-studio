@@ -5,237 +5,112 @@
 <title>JC.STUDIO | Administración</title>
 <style>
 :root{--cream:#f4efe6;--paper:#fffdf8;--ink:#171717;--gold:#b08a4a;--muted:#776f64;--green:#e5eadf;--red:#f2d9d4}
-*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font-family:Arial,sans-serif}header{background:var(--ink);color:var(--cream);padding:25px 15px;text-align:center}.logo{font-size:27px;letter-spacing:4px;font-weight:bold}.sub{color:#d2b987;font-size:11px;letter-spacing:3px;margin-top:7px}main{max-width:900px;margin:25px auto;padding:0 14px}.panel{background:var(--paper);border:1px solid #e4dccf;border-radius:14px;padding:20px;margin-bottom:16px}h2{font-size:21px;margin:0 0 15px}label{display:block;font-size:14px;margin:12px 0 6px;color:var(--muted)}input,select{width:100%;padding:13px;border:1px solid #d9d0c2;border-radius:8px;font-size:16px;background:white}button,.wa{border:0;border-radius:8px;padding:13px 16px;cursor:pointer;font-weight:bold;font-size:15px}.primary{background:var(--ink);color:white}.secondary{background:#eee7dc;color:var(--ink)}.danger{background:var(--red);color:#8c2929}.undo{background:var(--green);color:#34532e}button:disabled{opacity:.5;cursor:not-allowed}.hidden{display:none!important}.row{display:flex;gap:9px;flex-wrap:wrap;align-items:center}.month{font-weight:bold;text-align:center;flex:1;font-size:17px}.week,.days{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}.week div{text-align:center;font-size:12px;color:var(--muted);padding:8px 0}.day{background:#f3eee5;min-height:45px;font-size:15px;padding:5px}.day.selected{background:var(--ink);color:white}.day.has{outline:2px solid var(--gold)}.day:disabled{opacity:.35;cursor:not-allowed}.booking,.history-item{border:1px solid #e4dccf;border-radius:10px;padding:15px;margin:10px 0}.history-item.undone{opacity:.7;background:#f5f2eb}.booking strong,.history-item strong{display:block;margin-bottom:7px}.meta{font-size:14px;color:var(--muted);line-height:1.7;white-space:pre-line}.status{font-size:13px;font-weight:bold;margin:8px 0}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.wa{display:inline-block;background:#1d7545;color:white;text-decoration:none;margin-top:10px}#message,#historyMessage,#loginMessage{font-size:14px;color:var(--muted);margin-top:12px;line-height:1.5}#messageText{white-space:pre-wrap;background:#f3eee5;padding:14px;border-radius:8px;font-size:15px;line-height:1.6;margin-top:12px}.section-note{color:var(--muted);font-size:13px;line-height:1.5;margin-top:-7px}.modal-backdrop{position:fixed;inset:0;background:#0009;z-index:10;display:flex;align-items:center;justify-content:center;padding:14px}.modal{background:var(--paper);border-radius:15px;padding:20px;width:min(620px,100%);max-height:92vh;overflow:auto}.slot-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}.slot{background:#eee7dc;color:var(--ink)}.slot.chosen{background:var(--ink);color:white}.slot:disabled{opacity:.35}.hint{font-size:13px;color:var(--muted);line-height:1.5}.modal-actions{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;margin-top:18px}
+*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font-family:Arial,sans-serif}header{background:var(--ink);color:var(--cream);padding:25px 15px;text-align:center}.logo{font-size:27px;letter-spacing:4px;font-weight:bold}.sub{color:#d2b987;font-size:11px;letter-spacing:3px;margin-top:7px}main{max-width:950px;margin:25px auto;padding:0 14px}.panel{background:var(--paper);border:1px solid #e4dccf;border-radius:14px;padding:20px;margin-bottom:16px}h2{font-size:21px;margin:0 0 15px}label{display:block;font-size:14px;margin:12px 0 6px;color:var(--muted)}input,select{width:100%;padding:13px;border:1px solid #d9d0c2;border-radius:8px;font-size:16px;background:white}button,.wa{border:0;border-radius:8px;padding:13px 16px;cursor:pointer;font-weight:bold;font-size:15px}.primary{background:var(--ink);color:white}.secondary{background:#eee7dc;color:var(--ink)}.danger{background:var(--red);color:#8c2929}.undo{background:var(--green);color:#34532e}button:disabled{opacity:.5;cursor:not-allowed}.hidden{display:none!important}.row{display:flex;gap:9px;flex-wrap:wrap;align-items:center}.month{font-weight:bold;text-align:center;flex:1;font-size:17px}.week,.days{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}.week div{text-align:center;font-size:12px;color:var(--muted);padding:8px 0}.day{background:#f3eee5;min-height:45px;font-size:15px;padding:5px}.day.selected{background:var(--ink);color:white}.day.has{outline:2px solid var(--gold)}.day:disabled{opacity:.35;cursor:not-allowed}.day.past{background:#ded8ce;color:#8b847a;text-decoration:line-through}.day.closed{background:#ded8ce;color:#8b847a}.booking,.history-item,.block-item{border:1px solid #e4dccf;border-radius:10px;padding:15px;margin:10px 0}.history-item.undone{opacity:.7;background:#f5f2eb}.booking strong,.history-item strong{display:block;margin-bottom:7px}.meta{font-size:14px;color:var(--muted);line-height:1.7;white-space:pre-line}.status{font-size:13px;font-weight:bold;margin:8px 0}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.wa{display:inline-block;background:#1d7545;color:white;text-decoration:none;margin-top:10px}#message,#historyMessage,#loginMessage,#blockMessage{font-size:14px;color:var(--muted);margin-top:12px;line-height:1.5}#messageText{white-space:pre-wrap;background:#f3eee5;padding:14px;border-radius:8px;font-size:15px;line-height:1.6;margin-top:12px}.section-note{color:var(--muted);font-size:13px;line-height:1.5;margin-top:-7px}.modal-backdrop{position:fixed;inset:0;background:#0009;z-index:10;display:flex;align-items:center;justify-content:center;padding:14px}.modal{background:var(--paper);border-radius:15px;padding:20px;width:min(620px,100%);max-height:92vh;overflow:auto}.slot-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}.slot{background:#eee7dc;color:var(--ink)}.slot.chosen{background:var(--ink);color:white}.slot.busy{background:#ded8ce;color:#8b847a;text-decoration:line-through;opacity:1}.hint{font-size:13px;color:var(--muted);line-height:1.5}.modal-actions{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;margin-top:18px}.move-legend{display:flex;flex-wrap:wrap;gap:12px;margin:12px 0;font-size:12px;color:var(--muted)}.move-legend span{display:flex;align-items:center;gap:6px}.move-swatch{width:12px;height:12px;border-radius:3px;display:inline-block}.move-swatch.available{background:#f3eee5;border:1px solid #d9d0c2}.move-swatch.closed,.move-swatch.busy{background:#ded8ce}.move-swatch.selected{background:#171717}
 @media(max-width:480px){.panel{padding:15px}.day{min-height:39px;padding:3px}.slot-grid{grid-template-columns:repeat(2,1fr)}h2{font-size:19px}}
-.move-legend{display:flex;flex-wrap:wrap;gap:12px;margin:12px 0;font-size:12px;color:var(--muted)}
-.move-legend span{display:flex;align-items:center;gap:6px}
-.move-swatch{width:12px;height:12px;border-radius:3px;display:inline-block}
-.move-swatch.available{background:#f3eee5;border:1px solid #d9d0c2}
-.move-swatch.closed{background:#c9bda9}
-.move-swatch.selected{background:#171717}
-.move-swatch.busy{background:#ded8ce}
-.day.past{background:#ded8ce;color:#8b847a;text-decoration:line-through}
-.slot.busy{background:#ded8ce;color:#8b847a;text-decoration:line-through;border:1px solid #c9bda9;opacity:1}
-.slot.chosen{background:#171717;color:#e3c58c;border-color:var(--gold)}
-</style></head>
-<body><header><div class="logo">JC.STUDIO</div><div class="sub">PANEL DE ADMINISTRACIÓN</div></header>
+</style>
+</head>
+<body>
+<header><div class="logo">JC.STUDIO</div><div class="sub">PANEL DE ADMINISTRACIÓN</div></header>
 <main>
 <section class="panel" id="loginPanel"><h2>Acceso privado</h2><label>Correo electrónico</label><input id="email" type="email" autocomplete="username"><label>Contraseña</label><input id="password" type="password" autocomplete="current-password"><button class="primary" id="loginBtn" style="width:100%;margin-top:15px">INICIAR SESIÓN</button><p id="loginMessage"></p></section>
 <section id="adminPanel" class="hidden">
 <section class="panel"><div class="row" style="justify-content:space-between"><h2>Calendario de turnos</h2><button class="secondary" id="logoutBtn">Cerrar sesión</button></div><div class="row" style="margin:15px 0"><button class="secondary" id="prevMonth">‹</button><div class="month" id="monthName"></div><button class="secondary" id="nextMonth">›</button></div><div class="week"><div>DOM</div><div>LUN</div><div>MAR</div><div>MIÉ</div><div>JUE</div><div>VIE</div><div>SÁB</div></div><div class="days" id="calendar"></div><p class="meta" id="selectedLabel"></p></section>
 <section class="panel"><h2>Reservas del día</h2><div id="reservations">Cargando reservas...</div></section>
+<section class="panel"><h2>Bloquear días y horarios</h2><p class="section-note">Bloqueá un día completo o una franja horaria. Los permisos se verifican al consultar, guardar o eliminar bloqueos.</p><p id="blockPermissions" class="meta">Permisos de bloqueos: todavía sin comprobar.</p><label>Fecha</label><input type="date" id="blockDate"><label>Tipo de bloqueo</label><select id="blockType"><option value="day">Día completo</option><option value="hours">Horario específico</option></select><div id="blockHours" class="hidden"><label>Desde</label><input type="time" id="blockStart"><label>Hasta</label><input type="time" id="blockEnd"></div><label>Motivo (opcional)</label><input id="blockReason" maxlength="120" placeholder="Ej.: trámite, descanso, imprevisto"><button class="primary" id="addBlock" style="width:100%;margin-top:14px">Guardar bloqueo</button><p id="blockMessage"></p><h2 style="margin-top:22px">Bloqueos registrados</h2><div id="blocksList">Cargando bloqueos...</div></section>
 <section class="panel"><div class="row" style="justify-content:space-between"><h2>Historial de cambios</h2><button class="secondary" id="refreshHistoryBtn">Actualizar</button></div><p class="section-note">Acá quedan guardadas las confirmaciones, cancelaciones y modificaciones.</p><div id="history">Cargando historial...</div><p id="historyMessage"></p></section>
 <section class="panel"><h2>Mensaje de WhatsApp</h2><p class="meta">Revisá el mensaje y tocá el botón para abrir WhatsApp.</p><div id="message">Todavía no hay mensajes preparados.</div><div id="messageText" class="hidden"></div><a id="whatsappLink" class="wa hidden" target="_blank" rel="noopener">ABRIR WHATSAPP</a></section>
 </section></main>
-<div id="rescheduleModal" class="modal-backdrop hidden"><div class="modal"><div class="row" style="justify-content:space-between"><h2>Cambiar turno</h2><button class="secondary" id="closeModal">Cerrar</button></div><p id="moveCustomer" class="meta"></p><div class="row" style="margin:14px 0"><button class="secondary" id="movePrev">‹</button><div class="month" id="moveMonth"></div><button class="secondary" id="moveNext">›</button></div><div class="week"><div>DOM</div><div>LUN</div><div>MAR</div><div>MIÉ</div><div>JUE</div><div>VIE</div><div>SÁB</div></div><div class="days" id="moveCalendar"></div><p id="moveDateLabel" class="meta"></p><p class="hint" id="moveHint">Elegí una fecha para ver los horarios disponibles.</p><div id="moveSlots" class="slot-grid"></div><div class="modal-actions"><button class="secondary" id="cancelMove">Cancelar</button><button class="primary" id="saveMove" disabled>Guardar nuevo horario</button></div></div></div>
-  <div class="move-legend">
-  <span><i class="move-swatch available"></i> Disponible</span>
-  <span><i class="move-swatch busy"></i> Ocupado</span>
-  <span><i class="move-swatch closed"></i> Cerrado o pasado</span>
-  <span><i class="move-swatch selected"></i> Seleccionado</span>
-</div>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script>
+<div id="rescheduleModal" class="modal-backdrop hidden"><div class="modal"><div class="row" style="justify-content:space-between"><h2>Cambiar turno</h2><button class="secondary" id="closeModal">Cerrar</button></div><p id="moveCustomer" class="meta"></p><div class="row" style="margin:14px 0"><button class="secondary" id="movePrev">‹</button><div class="month" id="moveMonth"></div><button class="secondary" id="moveNext">›</button></div><div class="week"><div>DOM</div><div>LUN</div><div>MAR</div><div>MIÉ</div><div>JUE</div><div>VIE</div><div>SÁB</div></div><div class="days" id="moveCalendar"></div><div class="move-legend"><span><i class="move-swatch available"></i> Disponible</span><span><i class="move-swatch busy"></i> Ocupado o bloqueado</span><span><i class="move-swatch closed"></i> Cerrado o pasado</span><span><i class="move-swatch selected"></i> Seleccionado</span></div><p id="moveDateLabel" class="meta"></p><p class="hint" id="moveHint">Elegí una fecha para ver los horarios disponibles. Los inicios se ofrecen en intervalos de 5 minutos y se controla la duración real del turno.</p><div id="moveSlots" class="slot-grid"></div><div class="modal-actions"><button class="secondary" id="cancelMove">Cancelar</button><button class="primary" id="saveMove" disabled>Guardar nuevo horario</button></div></div></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
 'use strict';
 const SUPABASE_URL='https://hglefzrfeafrtuogjzec.supabase.co';
 const SUPABASE_KEY='sb_publishable_21s2_PNqYtMBcFRTQeGIbg_n2k6jv_6';
-const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY),$=id=>document.getElementById(id);
+const $=id=>document.getElementById(id);
+const keyConfigured=SUPABASE_KEY && !SUPABASE_KEY.includes('REEMPLAZAR_');
+const db=keyConfigured ? window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY) : null;
 const months=['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'];
+const ACTIVE=['pending','confirmed'];
+// Resolución de inicio de turnos para cambios manuales: 5 minutos.
+const MOVE_SLOT_STEP_MINUTES=5;
+let blockPermissionState={read:null,insert:null,delete:null};
 let shown=new Date();shown.setDate(1);let selectedDate=new Date(),reservations=[],historyItems=[];
 let movingReservation=null,moveMonth=new Date(),moveDate=null,moveTime=null,weeklyHours=[],specialDates=[],timeBlocks=[],moveReservations=[];
-const ACTIVE=['pending','confirmed'];
 function dateKey(d){return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`}
 function displayDate(v){if(!v)return 'Sin fecha';let [y,m,d]=String(v).slice(0,10).split('-');return `${d}/${m}/${y}`}
 function displayTime(v){return v?String(v).slice(0,5):'Sin horario'}
 function statusLabel(s){return ({pending:'Pendiente',confirmed:'Confirmado',cancelled:'Cancelado',completed:'Completado',no_show:'No asistió'})[s]||s||'Sin estado'}
+function localToday(){let d=new Date();return new Date(d.getFullYear(),d.getMonth(),d.getDate())}
+function mins(t){let [h,m]=String(t).slice(0,5).split(':').map(Number);return h*60+m}
+function overlaps(a,b,c,d){return a<d&&c<b}
 function clearWhatsApp(){$('whatsappLink').classList.add('hidden');$('whatsappLink').removeAttribute('href');$('messageText').classList.add('hidden');$('messageText').textContent='';$('message').textContent='Preparando acción...'}
 function whatsapp(phone,message){let n=String(phone||'').replace(/\D/g,'');if(n.startsWith('0'))n=n.slice(1);if(n.length===10)n='549'+n;if(n.startsWith('54')&&!n.startsWith('549'))n='549'+n.slice(2);$('messageText').textContent=message;$('messageText').classList.remove('hidden');if(!n){$('message').textContent='La acción se realizó, pero el teléfono no parece válido.';return}$('whatsappLink').href='https://wa.me/'+n+'?text='+encodeURIComponent(message);$('whatsappLink').classList.remove('hidden');$('message').textContent='Mensaje preparado. Tocá ABRIR WHATSAPP para enviarlo.'}
 function customerMessage(r,action,date,time){return [`Hola ${r.customer_name}, te escribimos de JC.STUDIO.`,'',action,`Servicio: ${r.service_name}`,`Fecha: ${displayDate(date)}`,`Horario: ${displayTime(time)}`].join('\n')}
-function renderCalendar(){ $('monthName').textContent=months[shown.getMonth()]+' '+shown.getFullYear();$('calendar').innerHTML='';let first=new Date(shown.getFullYear(),shown.getMonth(),1).getDay(),total=new Date(shown.getFullYear(),shown.getMonth()+1,0).getDate();for(let i=0;i<first;i++)$('calendar').append(document.createElement('span'));for(let n=1;n<=total;n++){let d=new Date(shown.getFullYear(),shown.getMonth(),n),k=dateKey(d),b=document.createElement('button');b.className='day';b.textContent=n;if(dateKey(selectedDate)===k)b.classList.add('selected');if(reservations.some(r=>r.booking_date===k))b.classList.add('has');b.onclick=()=>{selectedDate=d;renderCalendar();renderReservations()};$('calendar').append(b)}$('selectedLabel').textContent='Día seleccionado: '+displayDate(dateKey(selectedDate))}
-async function loadReservations(){ $('reservations').textContent='Cargando reservas...';let from=dateKey(shown),to=dateKey(new Date(shown.getFullYear(),shown.getMonth()+1,0));let {data,error}=await db.rpc('get_admin_reservations',{p_from:from,p_to:to});if(error){$('reservations').textContent='Error al cargar reservas: '+error.message;return}reservations=data||[];renderCalendar();renderReservations()}
-function renderReservations(){let key=dateKey(selectedDate),list=reservations.filter(r=>r.booking_date===key).sort((a,b)=>a.booking_time.localeCompare(b.booking_time));$('reservations').innerHTML='';if(!list.length){$('reservations').textContent='No hay turnos para este día.';return}list.forEach(r=>{let c=document.createElement('div');c.className='booking';let t=document.createElement('strong');t.textContent=r.customer_name;let i=document.createElement('div');i.className='meta';i.textContent=`Horario: ${displayTime(r.booking_time)} · Servicio: ${r.service_name} · Precio: $${r.price} · Teléfono: ${r.customer_phone}`;let s=document.createElement('div');s.className='status';s.textContent='Estado: '+statusLabel(r.reservation_status);c.append(t,i,s);let a=document.createElement('div');a.className='actions';if(r.reservation_status==='pending'){let b=document.createElement('button');b.className='primary';b.textContent='Confirmar';b.onclick=()=>changeStatus(r,'confirmed');a.append(b)}if(ACTIVE.includes(r.reservation_status)){let x=document.createElement('button');x.className='danger';x.textContent='Cancelar';x.onclick=()=>changeStatus(r,'cancelled');let m=document.createElement('button');m.className='secondary';m.textContent='Cambiar turno';m.onclick=()=>openReschedule(r);a.append(x,m)}c.append(a);$('reservations').append(c)})}
+async function loadReservations(){ $('reservations').textContent='Cargando reservas...';let from=dateKey(shown),to=dateKey(new Date(shown.getFullYear(),shown.getMonth()+1,0));let {data,error}=await db.rpc('get_admin_reservations',{p_from:from,p_to:to});if(error)throw new Error('Error al cargar reservas: '+error.message);reservations=data||[];renderCalendar();renderReservations()}
 async function loadHistory(){ $('history').textContent='Cargando historial...';$('historyMessage').textContent='';let {data,error}=await db.rpc('get_reservation_history');if(error){$('history').textContent='No se pudo cargar el historial: '+error.message;return}historyItems=data||[];renderHistory()}
-function renderHistory(){$('history').innerHTML='';if(!historyItems.length){$('history').textContent='Todavía no hay cambios registrados.';return}historyItems.forEach(it=>{let c=document.createElement('div');c.className='history-item';if(it.undone_at)c.classList.add('undone');let t=document.createElement('strong');t.textContent=it.customer_name||'Cliente';let d=document.createElement('div');d.className='meta';let changes=[];if(it.old_status!==it.new_status)changes.push(`Estado: ${statusLabel(it.old_status)} → ${statusLabel(it.new_status)}`);if(it.old_date!==it.new_date||it.old_time!==it.new_time)changes.push(`Horario: ${displayDate(it.old_date)} ${displayTime(it.old_time)} → ${displayDate(it.new_date)} ${displayTime(it.new_time)}`);d.textContent=`Servicio: ${it.service_name||'No disponible'}\n${changes.join('\n')}\nFecha del cambio: ${new Date(it.created_at).toLocaleString('es-AR')}`;c.append(t,d);if(it.undone_at){let z=document.createElement('div');z.className='status';z.textContent='Cambio deshecho';c.append(z)}else{let b=document.createElement('button');b.className='undo';b.textContent='Deshacer este cambio';b.onclick=()=>undoChange(it);c.append(b)}$('history').append(c)})}
+function renderBlockPermissions(){let state=v=>v===true?'permitido':v===false?'denegado':'sin probar';$('blockPermissions').textContent='Permisos reales de Supabase — lectura: '+state(blockPermissionState.read)+' · guardar: '+state(blockPermissionState.insert)+' · eliminar: '+state(blockPermissionState.delete)+'. Guardar y eliminar se confirman únicamente al realizar esas acciones.'}
+function markBlockPermission(action,ok){blockPermissionState[action]=ok;renderBlockPermissions()}
+async function loadScheduleData(){let results=await Promise.all([db.from('weekly_hours').select('day_of_week,opening_time,closing_time,is_open'),db.from('special_dates').select('special_date,is_open,opening_time,closing_time'),db.from('time_blocks').select('id,block_date,start_time,end_time,reason,created_at')]);let names=['horarios semanales','fechas especiales','bloqueos'];for(let i=0;i<results.length;i++)if(results[i].error){if(i===2)markBlockPermission('read',false);throw new Error('No se pudieron consultar '+names[i]+': '+results[i].error.message)}markBlockPermission('read',true);weeklyHours=results[0].data||[];specialDates=results[1].data||[];timeBlocks=results[2].data||[];renderBlocks()}
+function renderCalendar(){$('monthName').textContent=months[shown.getMonth()]+' '+shown.getFullYear();$('calendar').innerHTML='';let first=new Date(shown.getFullYear(),shown.getMonth(),1).getDay(),total=new Date(shown.getFullYear(),shown.getMonth()+1,0).getDate();for(let i=0;i<first;i++)$('calendar').append(document.createElement('span'));for(let n=1;n<=total;n++){let d=new Date(shown.getFullYear(),shown.getMonth(),n),k=dateKey(d),b=document.createElement('button');b.className='day';b.textContent=n;if(dateKey(selectedDate)===k)b.classList.add('selected');if(reservations.some(r=>r.booking_date===k))b.classList.add('has');if(d<localToday()){b.classList.add('past');b.disabled=true}b.onclick=()=>{selectedDate=d;$('blockDate').value=k;renderCalendar();renderReservations();renderBlocks()};$('calendar').append(b)}$('selectedLabel').textContent='Día seleccionado: '+displayDate(dateKey(selectedDate))}
+function renderReservations(){let key=dateKey(selectedDate),list=reservations.filter(r=>r.booking_date===key).sort((a,b)=>a.booking_time.localeCompare(b.booking_time));$('reservations').innerHTML='';if(!list.length){$('reservations').textContent='No hay turnos para este día.';return}list.forEach(r=>{let c=document.createElement('div');c.className='booking';let t=document.createElement('strong');t.textContent=r.customer_name;let i=document.createElement('div');i.className='meta';i.textContent=`Horario: ${displayTime(r.booking_time)} · Servicio: ${r.service_name} · Precio: $${r.price} · Teléfono: ${r.customer_phone}`;let s=document.createElement('div');s.className='status';s.textContent='Estado: '+statusLabel(r.reservation_status);c.append(t,i,s);let a=document.createElement('div');a.className='actions';if(r.reservation_status==='pending'){let b=document.createElement('button');b.className='primary';b.textContent='Confirmar';b.onclick=()=>changeStatus(r,'confirmed');a.append(b)}if(ACTIVE.includes(r.reservation_status)){let x=document.createElement('button');x.className='danger';x.textContent='Cancelar';x.onclick=()=>changeStatus(r,'cancelled');let m=document.createElement('button');m.className='secondary';m.textContent='Cambiar turno';m.onclick=()=>openReschedule(r);a.append(x,m)}c.append(a);$('reservations').append(c)})}
+function hasLaterHistoryChange(it) {
+  const currentTime = new Date(it.created_at).getTime();
+
+  return historyItems.some(other => {
+    if (Number(other.history_id) === Number(it.history_id)) return false;
+
+    const otherTime = new Date(other.created_at).getTime();
+
+    if (!Number.isFinite(currentTime) ||
+        !Number.isFinite(otherTime) ||
+        otherTime <= currentTime) return false;
+
+    // Comprueba que coincidan los datos del cliente y del servicio.
+    if (other.customer_phone !== it.customer_phone ||
+        other.customer_name !== it.customer_name ||
+        other.service_name !== it.service_name) return false;
+
+    // Comprueba si el cambio posterior parte del resultado
+    // que había dejado el cambio anterior.
+    const sameDate =
+      other.old_date === it.new_date &&
+      other.old_time === it.new_time;
+
+    const sameStatus =
+      other.old_status === it.new_status;
+
+    return sameDate || sameStatus;
+  });
+}
+  function renderHistory(){$('history').innerHTML='';if(!historyItems.length){$('history').textContent='Todavía no hay cambios registrados.';return}historyItems.forEach(it=>{let c=document.createElement('div');c.className='history-item';if(it.undone_at)c.classList.add('undone');let t=document.createElement('strong');t.textContent=it.customer_name||'Cliente';let d=document.createElement('div');d.className='meta';let changes=[];if(it.old_status!==it.new_status)changes.push(`Estado: ${statusLabel(it.old_status)} → ${statusLabel(it.new_status)}`);if(it.old_date!==it.new_date||it.old_time!==it.new_time)changes.push(`Horario: ${displayDate(it.old_date)} ${displayTime(it.old_time)} → ${displayDate(it.new_date)} ${displayTime(it.new_time)}`);d.textContent=`Servicio: ${it.service_name||'No disponible'}\n${changes.join('\n')}\nFecha del cambio: ${new Date(it.created_at).toLocaleString('es-AR')}`;c.append(t,d);if(it.undone_at){let z=document.createElement('div');z.className='status';z.textContent='Cambio deshecho';c.append(z)}else if(hasLaterHistoryChange(it)){let z=document.createElement('div');z.className='status';z.textContent='No se puede deshacer desde acá: el historial muestra un cambio posterior relacionado. Actualizá el historial y revisá la reserva.';c.append(z)}else{let b=document.createElement('button');b.className='undo';b.textContent='Deshacer este cambio';b.onclick=()=>undoChange(it);c.append(b)}$('history').append(c)})}
+async function undoChange(it){let id=Number(it.history_id);if(!Number.isSafeInteger(id)){alert('No se puede deshacer: identificador inválido.');return}await loadHistory();let current=historyItems.find(x=>Number(x.history_id)===id);if(!current||current.undone_at){alert('Este cambio ya no está disponible para deshacer. Se actualizó el historial.');return}if(hasLaterHistoryChange(current)){alert('No se puede deshacer: el historial muestra un cambio posterior relacionado con esta reserva.');renderHistory();return}if(!confirm('¿Deshacer este cambio?'))return;let {data,error}=await db.rpc('undo_reservation_change',{p_history_id:id});if(error||data!==true){alert('No se pudo deshacer: '+(error?.message||'Supabase rechazó la reversión o detectó un cambio posterior.'));await loadHistory();return}$('historyMessage').textContent='Cambio deshecho correctamente.';await Promise.all([loadReservations(),loadHistory()])}
 async function changeStatus(r,newStatus){let action=newStatus==='confirmed'?'confirmar':'cancelar';if(!confirm('¿Querés '+action+' este turno?'))return;clearWhatsApp();let {data,error}=await db.rpc('update_reservation_status',{p_reservation_id:r.reservation_id,p_new_status:newStatus});if(error||data!==true){alert('No se pudo actualizar: '+(error?.message||'No se confirmó la operación.'));$('message').textContent='No se realizó ningún cambio.';return}let msg=newStatus==='confirmed'?'¡Tu turno está confirmado! Muchas gracias por elegirnos. ¡Te esperamos!':'Tu turno fue cancelado. Disculpá las molestias y gracias por habernos elegido.';whatsapp(r.customer_phone,customerMessage(r,msg,r.booking_date,r.booking_time));await Promise.all([loadReservations(),loadHistory()])}
-// Disponibilidad: se consulta la configuración real de Supabase. La RPC de guardado vuelve a validar en servidor.
-async function loadScheduleData(){let results=await Promise.all([db.from('weekly_hours').select('day_of_week,opening_time,closing_time,is_open'),db.from('special_dates').select('special_date,is_open,opening_time,closing_time'),db.from('time_blocks').select('block_date,start_time,end_time')]);let names=['horarios semanales','fechas especiales','bloqueos'];for(let i=0;i<results.length;i++){if(results[i].error)throw new Error('No se pudieron consultar '+names[i]+': '+results[i].error.message)}weeklyHours=results[0].data||[];specialDates=results[1].data||[];timeBlocks=results[2].data||[]}
-function localToday(){let d=new Date();return new Date(d.getFullYear(),d.getMonth(),d.getDate())}
-function scheduleFor(k){let d=new Date(k+'T12:00:00'),special=specialDates.find(x=>x.special_date===k);if(special)return special.is_open?{open:true,start:special.opening_time,end:special.closing_time}:{open:false};let w=weeklyHours.find(x=>Number(x.day_of_week)===d.getDay());return w&&w.is_open?{open:true,start:w.opening_time,end:w.closing_time}:{open:false}}
-function mins(t){let [h,m]=String(t).slice(0,5).split(':').map(Number);return h*60+m}
-function overlaps(a,b,c,d){return a<d&&c<b}
-function isSlotFree(k,time,duration){let start=mins(time),end=start+duration,sch=scheduleFor(k);if(!sch.open||!sch.start||!sch.end||start<mins(sch.start)||end>mins(sch.end))return false;let dt=new Date(k+'T12:00:00');if(dt<localToday())return false;if(k===dateKey(new Date())&&start<=new Date().getHours()*60+new Date().getMinutes())return false;if(timeBlocks.some(x=>x.block_date===k&&overlaps(start,end,mins(x.start_time),mins(x.end_time))))return false;return !moveReservations.some(x=>x.reservation_id!==movingReservation?.reservation_id&&ACTIVE.includes(x.reservation_status)&&x.booking_date===k&&overlaps(start,end,mins(x.booking_time),mins(x.booking_time)+Number(x.duration_minutes||40)))}
-async function loadMoveReservations(){let from=dateKey(moveMonth),to=dateKey(new Date(moveMonth.getFullYear(),moveMonth.getMonth()+1,0));let {data,error}=await db.rpc('get_admin_reservations',{p_from:from,p_to:to});if(error)throw new Error('No se pudieron consultar los turnos ocupados: '+error.message);moveReservations=data||[]}
-
-function renderMoveCalendar(){
-  let y=moveMonth.getFullYear(),m=moveMonth.getMonth();
-
-  $('moveMonth').textContent=months[m]+' '+y;
-  $('moveCalendar').innerHTML='';
-
-  let first=new Date(y,m,1).getDay();
-  let total=new Date(y,m+1,0).getDate();
-
-  for(let i=0;i<first;i++){
-    $('moveCalendar').append(document.createElement('span'));
-  }
-
-  for(let n=1;n<=total;n++){
-    let d=new Date(y,m,n);
-    let k=dateKey(d);
-    let b=document.createElement('button');
-    let past=d<localToday();
-    let closed=!scheduleFor(k).open;
-
-    b.className='day';
-    b.textContent=n;
-
-    if(past){
-      b.classList.add('past');
-      b.disabled=true;
-    }else if(closed){
-      b.classList.add('closed');
-      b.disabled=true;
-    }
-
-    if(moveDate===k)b.classList.add('selected');
-
-    b.onclick=()=>{
-      if(b.disabled)return;
-      moveDate=k;
-      moveTime=null;
-      renderMoveCalendar();
-      renderMoveSlots();
-    };
-
-    $('moveCalendar').append(b);
-  }
-}
-
-function renderMoveSlots(){
-  let box=$('moveSlots');
-  box.innerHTML='';
-  $('saveMove').disabled=true;
-
-  if(!moveDate){
-    $('moveHint').textContent='Elegí una fecha para ver los horarios disponibles.';
-    $('moveDateLabel').textContent='';
-    return;
-  }
-
-  $('moveDateLabel').textContent='Fecha elegida: '+displayDate(moveDate);
-
-  let sch=scheduleFor(moveDate);
-
-  if(!sch.open){
-    $('moveHint').textContent='Ese día está cerrado.';
-    return;
-  }
-
-  let duration=Number(movingReservation.duration_minutes||40);
-  let start=mins(sch.start);
-  let end=mins(sch.end);
-  let slots=[];
-
-  for(let t=start;t+duration<=end;t+=40){
-    let hh=String(Math.floor(t/60)).padStart(2,'0');
-    let mm=String(t%60).padStart(2,'0');
-    let v=hh+':'+mm;
-    let free=isSlotFree(moveDate,v,duration);
-    slots.push({v,free});
-  }
-
-  if(!slots.length){
-    $('moveHint').textContent='No hay horarios para esta fecha.';
-    return;
-  }
-
-  $('moveHint').textContent='Elegí un horario disponible. Los horarios grises están ocupados.';
-
-  slots.forEach(s=>{
-    let b=document.createElement('button');
-    b.className='slot';
-    b.textContent=s.v;
-
-    if(!s.free){
-      b.classList.add('busy');
-      b.disabled=true;
-      b.title='Horario ocupado o bloqueado';
-    }else{
-      if(moveTime===s.v)b.classList.add('chosen');
-
-      b.onclick=()=>{
-        moveTime=s.v;
-        renderMoveSlots();
-      };
-    }
-
-    box.append(b);
-  });
-
-  $('saveMove').disabled=!moveTime;
-}
-
-async function saveReschedule(){
-  if(!movingReservation||!moveDate||!moveTime)return;
-
-  if(!isSlotFree(moveDate,moveTime,Number(movingReservation.duration_minutes||40))){
-    alert('Ese horario ya no está disponible. Elegí otro.');
-    renderMoveSlots();
-    return;
-  }
-
-  if(!confirm(`¿Cambiar el turno a ${displayDate(moveDate)} a las ${moveTime}?`))return;
-
-  let r=movingReservation;
-  let d=moveDate;
-  let t=moveTime;
-
-  clearWhatsApp();
-  $('saveMove').disabled=true;
-
-  let {data,error}=await db.rpc('reschedule_admin_booking',{
-    p_reservation_id:r.reservation_id,
-    p_new_date:d,
-    p_new_time:t
-  });
-
-  if(error||data!==true){
-    alert('No se pudo cambiar el turno: '+(error?.message||'El horario dejó de estar disponible.'));
-    $('message').textContent='No se realizó ningún cambio.';
-    $('saveMove').disabled=false;
-    return;
-  }
-
-  closeReschedule();
-
-  let msg=[
-    '¡Hola! ¿Cómo estás? Queríamos avisarte que, por inconvenientes, el barbero no podrá atenderte en el horario acordado.',
-    '',
-    'Por eso, queríamos proponerte cambiar tu turno para:',
-    '',
-    '📅 Nuevo día: '+displayDate(d),
-    '🕒 Nuevo horario: '+displayTime(t),
-    '',
-    '¿Te parece bien este cambio? Por favor, confirmános si te sirve.',
-    '',
-    'En caso de que no puedas, no hay problema. Podés proponernos otra fecha y horario y buscamos una alternativa.',
-    '',
-    '¡Disculpá las molestias y muchas gracias por tu comprensión!',
-    '',
-    'JC.STUDIO'
-  ].join('\n');
-
-  whatsapp(r.customer_phone,msg);
-
-  selectedDate=new Date(d+'T12:00:00');
-  shown=new Date(selectedDate.getFullYear(),selectedDate.getMonth(),1);
-
-  await Promise.all([loadReservations(),loadHistory()]);
-}
-
-$('loginBtn').onclick=async()=>{let email=$('email').value.trim(),password=$('password').value;$('loginMessage').textContent='Ingresando...';let {error}=await db.auth.signInWithPassword({email,password});if(error){$('loginMessage').textContent='Error: '+error.message;return}await openAdmin()};
-async function openAdmin(){let {data,error}=await db.auth.getSession();if(error||!data.session)return;$('loginPanel').classList.add('hidden');$('adminPanel').classList.remove('hidden');await Promise.all([loadReservations(),loadHistory()]);if($('reservations').textContent.includes('Error al cargar')){$('adminPanel').classList.add('hidden');$('loginPanel').classList.remove('hidden');$('loginMessage').textContent='No se pudo verificar el acceso de administrador.';await db.auth.signOut()}}
-$('logoutBtn').onclick=async()=>{await db.auth.signOut();$('adminPanel').classList.add('hidden');$('loginPanel').classList.remove('hidden');$('password').value=''};
-$('prevMonth').onclick=async()=>{shown.setMonth(shown.getMonth()-1);selectedDate=new Date(shown.getFullYear(),shown.getMonth(),1);await loadReservations()};$('nextMonth').onclick=async()=>{shown.setMonth(shown.getMonth()+1);selectedDate=new Date(shown.getFullYear(),shown.getMonth(),1);await loadReservations()};$('refreshHistoryBtn').onclick=loadHistory;
-$('closeModal').onclick=closeReschedule;$('cancelMove').onclick=closeReschedule;$('movePrev').onclick=async()=>{moveMonth.setMonth(moveMonth.getMonth()-1);moveDate=null;moveTime=null;$('moveHint').textContent='Consultando turnos ocupados...';try{await loadMoveReservations();renderMoveCalendar();renderMoveSlots()}catch(e){$('moveHint').textContent=e.message}};$('moveNext').onclick=async()=>{moveMonth.setMonth(moveMonth.getMonth()+1);moveDate=null;moveTime=null;$('moveHint').textContent='Consultando turnos ocupados...';try{await loadMoveReservations();renderMoveCalendar();renderMoveSlots()}catch(e){$('moveHint').textContent=e.message}};$('saveMove').onclick=saveReschedule;$('rescheduleModal').addEventListener('click',e=>{if(e.target===$('rescheduleModal'))closeReschedule()});
-(async()=>{let {data}=await db.auth.getSession();if(data.session)await openAdmin()})();
-</script></body></html>
+function scheduleFor(k){let d=new Date(k+'T12:00:00'),special=specialDates.find(x=>x.special_date===k);if(special)return special.is_open&&special.opening_time&&special.closing_time?{open:true,start:special.opening_time,end:special.closing_time}:{open:false};let w=weeklyHours.find(x=>Number(x.day_of_week)===d.getDay());return w&&w.is_open&&w.opening_time&&w.closing_time?{open:true,start:w.opening_time,end:w.closing_time}:{open:false}}
+function isFullDayBlocked(k){return timeBlocks.some(x=>x.block_date===k&&mins(x.start_time)===0&&mins(x.end_time)>=1439)}
+function slotTimesFor(k,duration){let sch=scheduleFor(k);if(!sch.open||!sch.start||!sch.end)return[];let start=mins(sch.start),end=mins(sch.end),slots=[];for(let t=start;t+duration<=end;t+=MOVE_SLOT_STEP_MINUTES){slots.push(String(Math.floor(t/60)).padStart(2,'0')+':'+String(t%60).padStart(2,'0'))}return slots}
+function isSlotFree(k,time,duration){let start=mins(time),end=start+duration,sch=scheduleFor(k);if(!sch.open||!sch.start||!sch.end||start<mins(sch.start)||end>mins(sch.end)||isFullDayBlocked(k))return false;let dt=new Date(k+'T12:00:00'),now=new Date();if(dt<localToday()||(k===dateKey(now)&&start<=now.getHours()*60+now.getMinutes()))return false;if(timeBlocks.some(x=>x.block_date===k&&overlaps(start,end,mins(x.start_time),mins(x.end_time))))return false;return !moveReservations.some(x=>x.reservation_id!==movingReservation?.reservation_id&&ACTIVE.includes(x.reservation_status)&&x.booking_date===k&&overlaps(start,end,mins(x.booking_time),mins(x.booking_time)+Number(x.duration_minutes||40)))}
+function dateHasAvailableSlot(k){let duration=Number(movingReservation?.duration_minutes||40);if(!scheduleFor(k).open||k<dateKey(localToday()))return false;return slotTimesFor(k,duration).some(v=>isSlotFree(k,v,duration))}
+async function loadMoveReservations(){let from=dateKey(moveMonth),to=dateKey(new Date(moveMonth.getFullYear(),moveMonth.getMonth()+1,0));let {data,error}=await db.rpc('get_admin_reservations',{p_from:from,p_to:to});if(error)throw new Error('No se pudieron consultar turnos ocupados: '+error.message);moveReservations=data||[]}
+async function openReschedule(r){movingReservation=r;moveDate=null;moveTime=null;moveMonth=new Date();moveMonth.setDate(1);$('moveCustomer').textContent=`Cliente: ${r.customer_name} · Turno actual: ${displayDate(r.booking_date)} ${displayTime(r.booking_time)}`;$('moveHint').textContent='Consultando horarios disponibles...';$('moveSlots').innerHTML='';$('saveMove').disabled=true;$('rescheduleModal').classList.remove('hidden');try{await loadScheduleData();await loadMoveReservations();renderMoveCalendar();renderMoveSlots()}catch(e){$('moveHint').textContent=e.message}}
+function closeReschedule(){$('rescheduleModal').classList.add('hidden');movingReservation=null;moveDate=null;moveTime=null}
+function renderMoveCalendar(){let y=moveMonth.getFullYear(),m=moveMonth.getMonth();$('moveMonth').textContent=months[m]+' '+y;$('moveCalendar').innerHTML='';let first=new Date(y,m,1).getDay(),total=new Date(y,m+1,0).getDate();for(let i=0;i<first;i++)$('moveCalendar').append(document.createElement('span'));for(let n=1;n<=total;n++){let d=new Date(y,m,n),k=dateKey(d),b=document.createElement('button');b.className='day';b.textContent=n;let past=d<localToday(),closed=!dateHasAvailableSlot(k);if(past){b.classList.add('past');b.disabled=true}else if(closed){b.classList.add('closed');b.disabled=true}if(moveDate===k)b.classList.add('selected');b.onclick=()=>{if(b.disabled)return;moveDate=k;moveTime=null;renderMoveCalendar();renderMoveSlots()};$('moveCalendar').append(b)}}
+function renderMoveSlots(){let box=$('moveSlots');box.innerHTML='';$('saveMove').disabled=true;if(!moveDate){$('moveHint').textContent='Elegí una fecha para ver los horarios disponibles.';$('moveDateLabel').textContent='';return}$('moveDateLabel').textContent='Fecha elegida: '+displayDate(moveDate);let sch=scheduleFor(moveDate);if(!sch.open){$('moveHint').textContent='Ese día está cerrado.';return}let duration=Number(movingReservation.duration_minutes||40),slots=slotTimesFor(moveDate,duration).map(v=>({v,free:isSlotFree(moveDate,v,duration)}));if(!slots.length){$('moveHint').textContent='No hay horarios para esta fecha.';return}$('moveHint').textContent='Elegí un horario disponible. Los horarios grises están ocupados o bloqueados.';slots.forEach(s=>{let b=document.createElement('button');b.className='slot';b.textContent=s.v;if(!s.free){b.classList.add('busy');b.disabled=true;b.title='Horario ocupado o bloqueado'}else{if(moveTime===s.v)b.classList.add('chosen');b.onclick=()=>{moveTime=s.v;renderMoveSlots()}}box.append(b)});$('saveMove').disabled=!moveTime}
+async function saveReschedule(){if(!movingReservation||!moveDate||!moveTime)return;if(!isSlotFree(moveDate,moveTime,Number(movingReservation.duration_minutes||40))){alert('Ese horario ya no está disponible. Elegí otro.');renderMoveSlots();return}if(!confirm(`¿Cambiar el turno a ${displayDate(moveDate)} a las ${moveTime}?`))return;let r=movingReservation,d=moveDate,t=moveTime;clearWhatsApp();$('saveMove').disabled=true;let {data,error}=await db.rpc('reschedule_admin_booking',{p_reservation_id:r.reservation_id,p_new_date:d,p_new_time:t});if(error||data!==true){alert('No se pudo cambiar el turno: '+(error?.message||'El horario dejó de estar disponible.'));$('message').textContent='No se realizó ningún cambio.';$('saveMove').disabled=false;return}closeReschedule();let msg=['¡Hola! ¿Cómo estás? Queríamos avisarte que, por inconvenientes, el barbero no podrá atenderte en el horario acordado.','','Por eso, queríamos proponerte cambiar tu turno para:','','📅 Nuevo día: '+displayDate(d),'🕒 Nuevo horario: '+displayTime(t),'','¿Te parece bien este cambio? Por favor, confirmános si te sirve.','','En caso de que no puedas, no hay problema. Podés proponernos otra fecha y horario y buscamos una alternativa.','','¡Disculpá las molestias y muchas gracias por tu comprensión!','','JC.STUDIO'].join('\n');whatsapp(r.customer_phone,msg);selectedDate=new Date(d+'T12:00:00');shown=new Date(selectedDate.getFullYear(),selectedDate.getMonth(),1);await Promise.all([loadReservations(),loadHistory()])}
+function renderBlocks(){let k=$('blockDate').value||dateKey(selectedDate),list=timeBlocks.filter(x=>x.block_date===k);$('blocksList').innerHTML='';if(!list.length){$('blocksList').textContent='No hay bloqueos registrados para esta fecha.';return}list.forEach(x=>{let c=document.createElement('div');c.className='block-item';let d=document.createElement('div');d.className='meta';let full=mins(x.start_time)===0&&mins(x.end_time)>=1439;d.textContent=(full?'Día completo':displayTime(x.start_time)+' a '+displayTime(x.end_time))+(x.reason?' · '+x.reason:'');let b=document.createElement('button');b.className='danger';b.textContent='Eliminar bloqueo';b.onclick=()=>deleteBlock(x);c.append(d,b);$('blocksList').append(c)})}
+async function addBlock(){let date=$('blockDate').value;if(!date){alert('Elegí una fecha.');return}if(date<dateKey(localToday())){alert('No podés bloquear una fecha pasada.');return}let type=$('blockType').value,start=type==='day'?'00:00':'',end=type==='day'?'23:59':'';if(type==='hours'){start=$('blockStart').value;end=$('blockEnd').value;if(!start||!end||mins(end)<=mins(start)){alert('Ingresá un horario válido. La hora de finalización debe ser posterior.');return}}let reason=$('blockReason').value.trim()||null;$('addBlock').disabled=true;$('blockMessage').textContent='Guardando bloqueo...';try{let {error}=await db.from('time_blocks').insert({block_date:date,start_time:start,end_time:end,reason});if(error){markBlockPermission('insert',false);throw error}markBlockPermission('insert',true);$('blockMessage').textContent='Bloqueo guardado correctamente.';$('blockReason').value='';await loadScheduleData();if(movingReservation){await loadMoveReservations();renderMoveCalendar();renderMoveSlots()}}catch(e){$('blockMessage').textContent='No se pudo guardar el bloqueo. Supabase respondió: '+e.message+' (revisá las políticas RLS y permisos INSERT de time_blocks).'}finally{$('addBlock').disabled=false}}
+async function deleteBlock(x){if(!confirm('¿Eliminar este bloqueo?'))return;try{let {error}=await db.from('time_blocks').delete().eq('id',x.id);if(error){markBlockPermission('delete',false);throw error}markBlockPermission('delete',true);$('blockMessage').textContent='Bloqueo eliminado.';await loadScheduleData();if(movingReservation){await loadMoveReservations();renderMoveCalendar();renderMoveSlots()}}catch(e){alert('No se pudo eliminar el bloqueo. Supabase respondió: '+e.message+' (revisá las políticas RLS y permisos DELETE de time_blocks).')}}
+async function openAdmin(){if(!db){$('loginMessage').textContent='Primero configurá la clave publishable de Supabase en el archivo.';return}let {data,error}=await db.auth.getSession();if(error||!data.session)return;$('loginPanel').classList.add('hidden');$('adminPanel').classList.remove('hidden');try{await Promise.all([loadReservations(),loadHistory(),loadScheduleData()]);$('blockDate').value=dateKey(selectedDate)}catch(e){$('reservations').textContent='No se pudieron cargar todos los datos: '+e.message;$('blocksList').textContent='Revisá la conexión y los permisos de Supabase. Después podés volver a cargar la página.';alert('La sesión se inició, pero hubo un problema al cargar el panel: '+e.message)}}
+$('loginBtn').onclick=async()=>{let email=$('email').value.trim(),password=$('password').value;$('loginMessage').textContent='Ingresando...';$('loginBtn').disabled=true;try{if(!keyConfigured||!db)throw new Error('Falta configurar la clave publishable de Supabase en esta línea del archivo.');if(!email||!password)throw new Error('Ingresá tu correo y contraseña.');let {error}=await db.auth.signInWithPassword({email,password});if(error)throw error;await openAdmin()}catch(e){$('loginMessage').textContent='Error: '+e.message}finally{$('loginBtn').disabled=false}};
+$('logoutBtn').onclick=async()=>{if(db)await db.auth.signOut();$('adminPanel').classList.add('hidden');$('loginPanel').classList.remove('hidden');$('password').value=''};
+$('prevMonth').onclick=async()=>{shown.setMonth(shown.getMonth()-1);selectedDate=new Date(shown.getFullYear(),shown.getMonth(),1);try{await loadReservations()}catch(e){$('reservations').textContent=e.message}};
+$('nextMonth').onclick=async()=>{shown.setMonth(shown.getMonth()+1);selectedDate=new Date(shown.getFullYear(),shown.getMonth(),1);try{await loadReservations()}catch(e){$('reservations').textContent=e.message}};
+$('refreshHistoryBtn').onclick=loadHistory;$('closeModal').onclick=closeReschedule;$('cancelMove').onclick=closeReschedule;$('saveMove').onclick=saveReschedule;
+$('rescheduleModal').addEventListener('click',e=>{if(e.target===$('rescheduleModal'))closeReschedule()});
+async function changeMoveMonth(delta){moveMonth.setMonth(moveMonth.getMonth()+delta);moveDate=null;moveTime=null;$('moveHint').textContent='Consultando turnos ocupados...';try{await loadMoveReservations();renderMoveCalendar();renderMoveSlots()}catch(e){$('moveHint').textContent=e.message}}
+$('movePrev').onclick=()=>changeMoveMonth(-1);$('moveNext').onclick=()=>changeMoveMonth(1);
+$('blockType').onchange=()=>$('blockHours').classList.toggle('hidden',$('blockType').value!=='hours');$('blockDate').onchange=renderBlocks;$('addBlock').onclick=addBlock;
+renderBlockPermissions();
+(async()=>{try{if(!db){$('loginMessage').textContent='Antes de iniciar sesión, reemplazá el texto REEMPLAZAR_CON_LA_CLAVE_PUBLISHABLE_QUE_YA_USABAS por tu clave publishable original.';return}let {data,error}=await db.auth.getSession();if(error)throw error;if(data.session)await openAdmin()}catch(e){$('loginMessage').textContent='No se pudo comprobar la sesión: '+e.message}})();
+</script>
+</body>
+</html>
